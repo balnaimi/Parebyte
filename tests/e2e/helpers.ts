@@ -26,20 +26,25 @@ export interface AppHandle {
   configRoot: string;
   userDataDir: string;
   settingsFile: string;
+  sessionFile: string;
   close: () => Promise<void>;
 }
 
 export interface LaunchOptions {
   settings?: Partial<Settings>;
   locale?: "en" | "ar";
+  /** Reuse an existing profile directory so a test can relaunch the app. */
+  profileRoot?: string;
 }
 
 export async function launchApp(options: LaunchOptions = {}): Promise<AppHandle> {
-  const tempRoot = await fs.mkdtemp(path.join(tmpdir(), "parebyte-e2e-"));
+  const ownsTempRoot = !options.profileRoot;
+  const tempRoot = options.profileRoot ?? (await fs.mkdtemp(path.join(tmpdir(), "parebyte-e2e-")));
   const configRoot = path.join(tempRoot, "config");
   const cacheRoot = path.join(tempRoot, "cache");
   const userDataDir = path.join(configRoot, "Parebyte");
   const settingsFile = path.join(userDataDir, "settings.json");
+  const sessionFile = path.join(userDataDir, "session.json");
   await fs.mkdir(userDataDir, { recursive: true });
   await fs.mkdir(cacheRoot, { recursive: true });
   const settings: Settings = {
@@ -73,9 +78,10 @@ export async function launchApp(options: LaunchOptions = {}): Promise<AppHandle>
     configRoot,
     userDataDir,
     settingsFile,
+    sessionFile,
     close: async () => {
       await app.close();
-      await fs.rm(tempRoot, { recursive: true, force: true });
+      if (ownsTempRoot) await fs.rm(tempRoot, { recursive: true, force: true });
     },
   };
 }

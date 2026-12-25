@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, CircleHelp, Globe, Moon, Sun } from "lucide-react";
+import { Check, ChevronDown, CircleHelp, Globe, Moon, Redo2, Sun, Undo2 } from "lucide-react";
 import type { LocaleMeta, ThemeName } from "../../shared/types";
 import { useI18n } from "../i18n";
 import { BrandMark } from "./BrandMark";
@@ -10,9 +10,23 @@ interface HeaderProps {
   onSelectLocale: (code: string) => void;
   onToggleTheme: () => void;
   onOpenHelp: () => void;
+  canUndo: boolean;
+  canRedo: boolean;
+  onUndo: () => void;
+  onRedo: () => void;
 }
 
-export function Header({ locales, theme, onSelectLocale, onToggleTheme, onOpenHelp }: HeaderProps) {
+export function Header({
+  locales,
+  theme,
+  onSelectLocale,
+  onToggleTheme,
+  onOpenHelp,
+  canUndo,
+  canRedo,
+  onUndo,
+  onRedo,
+}: HeaderProps) {
   const { t, meta } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -47,6 +61,30 @@ export function Header({ locales, theme, onSelectLocale, onToggleTheme, onOpenHe
         </div>
       </div>
       <div className="header-actions">
+        <div className="header-history">
+          <button
+            type="button"
+            className="header-button icon-only"
+            onClick={onUndo}
+            disabled={!canUndo}
+            aria-label={t("header.undo")}
+            title={t("header.undo")}
+            data-testid="undo-button"
+          >
+            <Undo2 size={17} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="header-button icon-only"
+            onClick={onRedo}
+            disabled={!canRedo}
+            aria-label={t("header.redo")}
+            title={t("header.redo")}
+            data-testid="redo-button"
+          >
+            <Redo2 size={17} aria-hidden="true" />
+          </button>
+        </div>
         <div className="language-picker" ref={wrapperRef}>
           <button
             ref={triggerRef}

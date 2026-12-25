@@ -22,6 +22,7 @@ export interface MediaInfo {
   fileName: string;
   extension: string;
   directory: string;
+  sourcePath: string;
   size: number;
   duration: number;
   kind: MediaKind;
@@ -56,6 +57,18 @@ export interface RemovalSegment {
   id: string;
   start: number;
   end: number;
+}
+
+export type RangeTab = "clips" | "removals";
+
+export interface SavedSession {
+  mediaPath: string;
+  clips: ClipSegment[];
+  removals: RemovalSegment[];
+  selectionStart: number | null;
+  selectionEnd: number | null;
+  activeTab: RangeTab;
+  clipName: string;
 }
 
 export type ExportJobKind = "clip" | "remove";

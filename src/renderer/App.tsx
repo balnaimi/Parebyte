@@ -7,6 +7,7 @@ import type {
   LocaleMeta,
   MediaInfo,
   RemovalSegment,
+  SavedSession,
   Settings,
   ThemeName,
   WaveformData,
@@ -27,6 +28,7 @@ import { Toasts } from "./components/Toasts";
 import { toUiError, shortenDetail } from "./errors";
 import { useMediaPlayer } from "./hooks/useMediaPlayer";
 import { useToasts } from "./hooks/useToasts";
+import { useWorkspaceHistory, type WorkspaceSnapshot } from "./hooks/useWorkspaceHistory";
 import { I18nProvider, useI18n } from "./i18n";
 
 interface BootData {
@@ -35,6 +37,7 @@ interface BootData {
   bundle: LocaleBundle;
   fallbackBundle: LocaleBundle;
   appInfo: AppInfo;
+  savedSession: SavedSession | null;
 }
 
 interface ConfirmRequest {
@@ -90,6 +93,7 @@ function AppContent({
     end: null,
   });
   const [stopAtSelectionEnd, setStopAtSelectionEnd] = useState(boot.settings.stopAtSelectionEnd);
+  const [loopSelection, setLoopSelection] = useState(false);
   const [clips, setClips] = useState<ClipSegment[]>([]);
   const [removals, setRemovals] = useState<RemovalSegment[]>([]);
   const [activeTab, setActiveTab] = useState<RangeTab>("clips");
@@ -99,15 +103,40 @@ function AppContent({
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
   const [dropActive, setDropActive] = useState(false);
   const dropCounterRef = useRef(0);
+  const restoreAttemptedRef = useRef(false);
+  const sessionSaveTimerRef = useRef<number | null>(null);
   const { toasts, pushToast, dismissToast } = useToasts();
+  const loopStart = selection.start;
+  const loopEnd = selection.end;
+  const loopSelectionValid =
+    loopStart !== null && loopEnd !== null && loopEnd - loopStart >= MIN_SEGMENT_DURATION;
+  const playbackLoop =
+    loopSelection && loopSelectionValid && loopStart !== null && loopEnd !== null
+      ? { start: loopStart, end: loopEnd }
+      : null;
   const playbackStopAt =
     stopAtSelectionEnd &&
-    selection.start !== null &&
-    selection.end !== null &&
-    selection.end - selection.start >= MIN_SEGMENT_DURATION
-      ? selection.end
+    !playbackLoop &&
+    loopStart !== null &&
+    loopEnd !== null &&
+    loopEnd - loopStart >= MIN_SEGMENT_DURATION
+      ? loopEnd
       : null;
-  const player = useMediaPlayer(media, playbackStopAt);
+  const fps = media?.video?.fps;
+  const frameDuration = fps && fps > 0 ? 1 / fps : null;
+  const player = useMediaPlayer(media, playbackStopAt, playbackLoop);
+  const restoreWorkspace = useCallback((snapshot: WorkspaceSnapshot) => {
+    setClips(snapshot.clips);
+    setRemovals(snapshot.removals);
+    setClipName(snapshot.clipName);
+  }, []);
+  const history = useWorkspaceHistory({
+    mediaId: media?.id ?? null,
+    clips,
+    removals,
+    clipName,
+    onRestore: restoreWorkspace,
+  });
 
   const hasItems = clips.length > 0 || removals.length > 0;
   const hasModal = helpOpen || exportOpen || Boolean(confirm);
@@ -124,17 +153,30 @@ function AppContent({
     },
     [pushToast, t],
   );
+  const pushErrorRef = useRef(pushError);
+  pushErrorRef.current = pushError;
+  const sessionRestoredMessageRef = useRef(t("toast.sessionRestored"));
+  sessionRestoredMessageRef.current = t("toast.sessionRestored");
 
-  const activateMedia = useCallback((info: MediaInfo) => {
+  const activateMedia = useCallback((info: MediaInfo, savedSession: SavedSession | null = null) => {
     setMedia(info);
     setWaveform(null);
     setWaveformLoading(info.hasAudio);
     setWaveformError(null);
-    setSelection({ start: null, end: null });
-    setClips([]);
-    setRemovals([]);
-    setActiveTab("clips");
-    setClipName("");
+    if (savedSession) {
+      setSelection({ start: savedSession.selectionStart, end: savedSession.selectionEnd });
+      setClips(savedSession.clips);
+      setRemovals(savedSession.removals);
+      setActiveTab(savedSession.activeTab);
+      setClipName(savedSession.clipName);
+    } else {
+      setSelection({ start: null, end: null });
+      setClips([]);
+      setRemovals([]);
+      setActiveTab("clips");
+      setClipName("");
+    }
+    setLoopSelection(false);
     setHelpOpen(false);
     setExportOpen(false);
     setConfirm(null);
@@ -169,6 +211,65 @@ function AppContent({
     },
     [activateMedia, pushError],
   );
+
+  useEffect(() => {
+    if (restoreAttemptedRef.current) return;
+    restoreAttemptedRef.current = true;
+    const saved = boot.savedSession;
+    if (!saved || (saved.clips.length === 0 && saved.removals.length === 0)) return;
+    let cancelled = false;
+    setMediaLoading(true);
+    void window.parebyte
+      .openMedia(saved.mediaPath)
+      .then((info) => {
+        if (cancelled) return;
+        activateMedia(info, saved);
+        pushToast("info", sessionRestoredMessageRef.current);
+      })
+      .catch((error) => {
+        if (!cancelled) pushErrorRef.current(error);
+      })
+      .finally(() => {
+        if (!cancelled) setMediaLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activateMedia, boot.savedSession, pushToast]);
+
+  useEffect(() => {
+    if (!media) return;
+    const snapshot = {
+      mediaPath: media.sourcePath,
+      clips,
+      removals,
+      selectionStart: selection.start,
+      selectionEnd: selection.end,
+      activeTab,
+      clipName,
+    };
+    const flushBeforeClose = () => window.parebyte.saveSessionSync(snapshot);
+    window.addEventListener("beforeunload", flushBeforeClose);
+    if (sessionSaveTimerRef.current !== null) {
+      window.clearTimeout(sessionSaveTimerRef.current);
+      sessionSaveTimerRef.current = null;
+    }
+    sessionSaveTimerRef.current = window.setTimeout(() => {
+      sessionSaveTimerRef.current = null;
+      void window.parebyte.saveSession(snapshot).catch(() => undefined);
+    }, 200);
+    return () => {
+      window.removeEventListener("beforeunload", flushBeforeClose);
+      if (sessionSaveTimerRef.current !== null) {
+        window.clearTimeout(sessionSaveTimerRef.current);
+        sessionSaveTimerRef.current = null;
+      }
+    };
+  }, [media, clips, removals, selection, activeTab, clipName]);
+
+  useEffect(() => {
+    if (loopSelection && !loopSelectionValid) setLoopSelection(false);
+  }, [loopSelection, loopSelectionValid]);
 
   const requestOpenAction = useCallback(
     (action: () => void | Promise<void>) => {
@@ -338,6 +439,26 @@ function AppContent({
     setSelection({ start, end });
   }, []);
 
+  const playFromSelectionStart = useCallback(() => {
+    if (!media || selection.start === null) return;
+    player.seekTo(selection.start);
+    player.play();
+  }, [media, player, selection.start]);
+
+  const toggleLoopSelection = useCallback(() => {
+    if (!loopSelectionValid) return;
+    setLoopSelection((current) => !current);
+  }, [loopSelectionValid]);
+
+  const stepFrame = useCallback(
+    (direction: -1 | 1) => {
+      if (frameDuration === null) return;
+      player.pause();
+      player.skipBy(direction * frameDuration);
+    },
+    [frameDuration, player],
+  );
+
   const toggleTheme = useCallback(() => {
     const next: ThemeName = theme === "dark" ? "light" : "dark";
     setTheme(next);
@@ -381,6 +502,9 @@ function AppContent({
     setIn: () => void;
     setOut: () => void;
     skipBy: (delta: number) => void;
+    stepFrame: (direction: -1 | 1) => void;
+    undo: () => void;
+    redo: () => void;
   }>({
     modalOpen: false,
     hasMedia: false,
@@ -391,6 +515,9 @@ function AppContent({
     setIn: () => undefined,
     setOut: () => undefined,
     skipBy: () => undefined,
+    stepFrame: () => undefined,
+    undo: () => undefined,
+    redo: () => undefined,
   });
   hotkeysRef.current = {
     modalOpen: hasModal,
@@ -402,6 +529,9 @@ function AppContent({
     setIn: setInAtPlayhead,
     setOut: setOutAtPlayhead,
     skipBy: player.skipBy,
+    stepFrame,
+    undo: history.undo,
+    redo: history.redo,
   };
 
   useEffect(() => {
@@ -430,6 +560,17 @@ function AppContent({
         return;
       }
       if (isEditable) return;
+      if (mod && event.key.toLowerCase() === "z") {
+        event.preventDefault();
+        if (event.shiftKey) hotkeys.redo();
+        else hotkeys.undo();
+        return;
+      }
+      if (mod && event.key.toLowerCase() === "y") {
+        event.preventDefault();
+        hotkeys.redo();
+        return;
+      }
       if (event.key === "?" && !event.repeat) {
         event.preventDefault();
         hotkeys.openHelp();
@@ -449,6 +590,16 @@ function AppContent({
       if (event.key.toLowerCase() === "o" && !event.repeat && hotkeys.hasMedia) {
         event.preventDefault();
         hotkeys.setOut();
+        return;
+      }
+      if (
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        (event.key === "ArrowLeft" || event.key === "ArrowRight")
+      ) {
+        event.preventDefault();
+        hotkeys.stepFrame(event.key === "ArrowLeft" ? -1 : 1);
         return;
       }
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -546,12 +697,27 @@ function AppContent({
         }}
         onToggleTheme={toggleTheme}
         onOpenHelp={() => setHelpOpen(true)}
+        canUndo={history.canUndo}
+        canRedo={history.canRedo}
+        onUndo={history.undo}
+        onRedo={history.redo}
       />
 
       {media ? (
         <main className="workspace" data-testid="workspace">
           <section className="editor-column">
-            <MediaPreview media={media} player={player} onOpenMedia={requestOpenMedia} />
+            <MediaPreview
+              media={media}
+              player={player}
+              onOpenMedia={requestOpenMedia}
+              canPlayFromIn={selection.start !== null}
+              onPlayFromIn={playFromSelectionStart}
+              canStepFrame={frameDuration !== null}
+              onStepFrame={stepFrame}
+              loopSelection={loopSelection}
+              canLoopSelection={loopSelectionValid}
+              onToggleLoopSelection={toggleLoopSelection}
+            />
             <Timeline
               key={media.id}
               duration={media.duration}
@@ -572,6 +738,7 @@ function AppContent({
               onScrubStart={player.pause}
               onSelectionChange={handleSelectionChange}
               stopAtSelectionEnd={stopAtSelectionEnd}
+              stopAtSelectionEndDisabled={Boolean(playbackLoop)}
               onToggleStopAtSelectionEnd={toggleStopAtSelectionEnd}
             />
           </section>
@@ -579,6 +746,7 @@ function AppContent({
             <SelectionCard
               duration={media.duration}
               hasVideo={media.hasVideo}
+              keyframes={media.keyframes}
               selectionStart={selection.start}
               selectionEnd={selection.end}
               clipName={clipName}
@@ -681,11 +849,12 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
-        const [settings, locales, fallbackBundle, appInfo] = await Promise.all([
+        const [settings, locales, fallbackBundle, appInfo, savedSession] = await Promise.all([
           window.parebyte.getSettings(),
           window.parebyte.listLocales(),
           window.parebyte.getLocale("en"),
           window.parebyte.getAppInfo(),
+          window.parebyte.getSavedSession().catch(() => null),
         ]);
         let bundle = fallbackBundle;
         if (settings.locale !== "en") {
@@ -696,7 +865,7 @@ export default function App() {
           }
         }
         if (!cancelled) {
-          setBoot({ settings, locales, bundle, fallbackBundle, appInfo });
+          setBoot({ settings, locales, bundle, fallbackBundle, appInfo, savedSession });
         }
       } catch (error) {
         if (!cancelled) setBootError(error instanceof Error ? error.message : String(error));

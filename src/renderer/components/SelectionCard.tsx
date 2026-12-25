@@ -9,12 +9,18 @@ import {
   X,
 } from "lucide-react";
 import { formatTime, parseTime } from "../../shared/time";
-import { MIN_SEGMENT_DURATION, clampRange } from "../../shared/segments";
+import {
+  MIN_SEGMENT_DURATION,
+  clampRange,
+  effectiveClipRange,
+  effectiveRemovalRange,
+} from "../../shared/segments";
 import { useI18n } from "../i18n";
 
 interface SelectionCardProps {
   duration: number;
   hasVideo: boolean;
+  keyframes: number[];
   selectionStart: number | null;
   selectionEnd: number | null;
   clipName: string;
@@ -103,6 +109,7 @@ function TimeField({ id, label, value, duration, onChange, invalidMessage, testI
 export function SelectionCard({
   duration,
   hasVideo,
+  keyframes,
   selectionStart,
   selectionEnd,
   clipName,
@@ -121,6 +128,19 @@ export function SelectionCard({
   const validRange = hasBoth && rangeLength !== null && rangeLength >= MIN_SEGMENT_DURATION;
   const hasPartial = (selectionStart !== null) !== (selectionEnd !== null);
   const hasAny = selectionStart !== null || selectionEnd !== null;
+
+  const clipSnapStart =
+    hasVideo && validRange && selectionStart !== null && selectionEnd !== null
+      ? effectiveClipRange({ start: selectionStart, end: selectionEnd }, duration, keyframes, hasVideo).start
+      : null;
+  const removalSnapEnd =
+    hasVideo && validRange && selectionStart !== null && selectionEnd !== null
+      ? effectiveRemovalRange({ start: selectionStart, end: selectionEnd }, duration, keyframes, hasVideo).end
+      : null;
+  const clipStartChanged =
+    clipSnapStart !== null && selectionStart !== null && Math.abs(clipSnapStart - selectionStart) > 0.0005;
+  const removalEndChanged =
+    removalSnapEnd !== null && selectionEnd !== null && Math.abs(removalSnapEnd - selectionEnd) > 0.0005;
 
   const hint = !hasAny
     ? t("selection.hintEmpty")
@@ -177,6 +197,23 @@ export function SelectionCard({
 
       <div className="selection-status" aria-live="polite">
         {hint ? <span className="selection-hint">{hint}</span> : null}
+        {!hint && (clipStartChanged || removalEndChanged) ? (
+          <span className="selection-snap" data-testid="selection-snap-preview">
+            {clipStartChanged && clipSnapStart !== null ? (
+              <span>
+                {t("selection.snapClipStart")}{" "}
+                <span dir="ltr">{formatTime(clipSnapStart)}</span>
+              </span>
+            ) : null}
+            {clipStartChanged && removalEndChanged ? <span aria-hidden="true"> · </span> : null}
+            {removalEndChanged && removalSnapEnd !== null ? (
+              <span>
+                {t("selection.snapRemovalEnd")}{" "}
+                <span dir="ltr">{formatTime(removalSnapEnd)}</span>
+              </span>
+            ) : null}
+          </span>
+        ) : null}
       </div>
 
       <div className="selection-point-actions">

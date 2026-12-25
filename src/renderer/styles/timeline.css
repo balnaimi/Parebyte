@@ -52,6 +52,10 @@
   font-weight: 600;
 }
 
+.timeline-option.is-disabled .timeline-option-label {
+  opacity: 0.5;
+}
+
 .timeline-tools {
   display: flex;
   align-items: center;

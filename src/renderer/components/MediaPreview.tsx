@@ -6,8 +6,12 @@ import {
   Music2,
   Pause,
   Play,
+  Repeat,
   RotateCcw,
   RotateCw,
+  SkipBack,
+  StepBack,
+  StepForward,
   TriangleAlert,
   Volume2,
   VolumeX,
@@ -22,6 +26,13 @@ interface MediaPreviewProps {
   media: MediaInfo;
   player: MediaPlayerController;
   onOpenMedia: () => void;
+  canPlayFromIn: boolean;
+  onPlayFromIn: () => void;
+  canStepFrame: boolean;
+  onStepFrame: (direction: -1 | 1) => void;
+  loopSelection: boolean;
+  canLoopSelection: boolean;
+  onToggleLoopSelection: () => void;
 }
 
 const AUDIO_BARS = [28, 46, 62, 38, 74, 52, 88, 60, 42, 72, 50, 84, 56, 36, 66, 48, 78, 44, 58, 34, 70, 50, 40, 60];
@@ -55,7 +66,18 @@ function AudioStageArt({ media, playing }: { media: MediaInfo; playing: boolean 
   );
 }
 
-export function MediaPreview({ media, player, onOpenMedia }: MediaPreviewProps) {
+export function MediaPreview({
+  media,
+  player,
+  onOpenMedia,
+  canPlayFromIn,
+  onPlayFromIn,
+  canStepFrame,
+  onStepFrame,
+  loopSelection,
+  canLoopSelection,
+  onToggleLoopSelection,
+}: MediaPreviewProps) {
   const { t } = useI18n();
   const {
     mediaRef,
@@ -188,6 +210,19 @@ export function MediaPreview({ media, player, onOpenMedia }: MediaPreviewProps) 
 
       <div className="transport" dir="ltr">
         <div className="transport-primary">
+          {canStepFrame ? (
+            <button
+              type="button"
+              className="transport-icon-button transport-step"
+              onClick={() => onStepFrame(-1)}
+              disabled={!ready}
+              aria-label={t("transport.previousFrame")}
+              title={t("transport.previousFrame")}
+              data-testid="frame-step-back"
+            >
+              <StepBack size={16} aria-hidden="true" />
+            </button>
+          ) : null}
           <button
             type="button"
             className="transport-skip"
@@ -221,6 +256,19 @@ export function MediaPreview({ media, player, onOpenMedia }: MediaPreviewProps) 
             <RotateCw size={17} aria-hidden="true" />
             <span>5</span>
           </button>
+          {canStepFrame ? (
+            <button
+              type="button"
+              className="transport-icon-button transport-step"
+              onClick={() => onStepFrame(1)}
+              disabled={!ready}
+              aria-label={t("transport.nextFrame")}
+              title={t("transport.nextFrame")}
+              data-testid="frame-step-forward"
+            >
+              <StepForward size={16} aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
 
         <div className="transport-time" aria-label={t("transport.timeLabel")}>
@@ -230,6 +278,29 @@ export function MediaPreview({ media, player, onOpenMedia }: MediaPreviewProps) 
         </div>
 
         <div className="transport-options">
+          <button
+            type="button"
+            className="transport-icon-button"
+            onClick={onPlayFromIn}
+            disabled={!ready || !canPlayFromIn}
+            aria-label={t("transport.playFromIn")}
+            title={t("transport.playFromIn")}
+            data-testid="play-from-in"
+          >
+            <SkipBack size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className={`transport-icon-button ${loopSelection ? "is-active" : ""}`}
+            onClick={onToggleLoopSelection}
+            disabled={!ready || !canLoopSelection}
+            aria-label={t("transport.loopSelection")}
+            aria-pressed={loopSelection}
+            title={t("transport.loopSelection")}
+            data-testid="loop-selection"
+          >
+            <Repeat size={16} aria-hidden="true" />
+          </button>
           <button
             type="button"
             className="speed-button"

@@ -14,7 +14,9 @@
       "chooseLanguage": "Choose language",
       "help": "Help and shortcuts",
       "switchToLight": "Switch to light theme",
-      "switchToDark": "Switch to dark theme"
+      "switchToDark": "Switch to dark theme",
+      "undo": "Undo",
+      "redo": "Redo"
     },
     "common": {
       "cancel": "Cancel",
@@ -83,7 +85,11 @@
       "unmute": "Unmute",
       "volume": "Volume",
       "speed": "Playback speed",
-      "timeLabel": "Playback time"
+      "timeLabel": "Playback time",
+      "playFromIn": "Play from In",
+      "loopSelection": "Loop selection",
+      "previousFrame": "Previous frame",
+      "nextFrame": "Next frame"
     },
     "selection": {
       "title": "Selection",
@@ -103,7 +109,9 @@
       "hintInvalid": "Out must be after In.",
       "hintAudioLossless": "Audio exports stay in their original format without quality loss.",
       "hintVideoLossless": "Video cuts align to keyframes; nothing is re-encoded.",
-      "durationTitle": "Selected range length"
+      "durationTitle": "Selected range length",
+      "snapClipStart": "Clip starts",
+      "snapRemovalEnd": "Removal ends"
     },
     "timeline": {
       "title": "Timeline",
@@ -125,7 +133,8 @@
       "selectionHandleIn": "Adjust in point",
       "selectionHandleOut": "Adjust out point",
       "stopAtEnd": "Stop at selection end",
-      "stopAtEndHint": "Pause playback when it reaches the end of the selected range."
+      "stopAtEndHint": "Pause playback when it reaches the end of the selected range.",
+      "stopAtEndLooping": "Turn off Loop selection to change this option."
     },
     "tabs": {
       "ariaLabel": "Clips and removed sections",
@@ -155,7 +164,8 @@
     },
     "toast": {
       "rangeTooShort": "That range is too short.",
-      "removalCoversAll": "This would remove the entire file. Keep at least one section."
+      "removalCoversAll": "This would remove the entire file. Keep at least one section.",
+      "sessionRestored": "Previous session restored."
     },
     "export": {
       "title": "Export lossless files",
@@ -226,7 +236,10 @@
       "formatsAudio": "Audio: MP3, M4A, M4B, AAC, WAV, FLAC, OGG, OGA, Opus, AIFF",
       "creditsTitle": "Credits",
       "creditsBody": "Built with Electron, React, FFmpeg, Lucide icons, Inter and Noto Sans Arabic. Editing ideas are inspired by open-source lossless cutters such as LosslessCut.",
-      "versionLine": "Parebyte {version}"
+      "versionLine": "Parebyte {version}",
+      "shortcutUndo": "Undo",
+      "shortcutRedo": "Redo",
+      "shortcutFrameStep": "Step one frame"
     },
     "errors": {
       "unknown": "Something unexpected went wrong.",

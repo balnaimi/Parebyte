@@ -225,6 +225,7 @@ export class MediaService {
         fileName: sourceName,
         extension,
         directory: path.dirname(absolutePath),
+        sourcePath: absolutePath,
         size: stats.size,
         duration,
         kind,

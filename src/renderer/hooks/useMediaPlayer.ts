@@ -14,7 +14,11 @@ interface PreviewProgressEvent {
   percent: number;
 }
 
-export function useMediaPlayer(media: MediaInfo | null, stopAtEnd: number | null = null) {
+export function useMediaPlayer(
+  media: MediaInfo | null,
+  stopAtEnd: number | null = null,
+  loopRange: { start: number; end: number } | null = null,
+) {
   const mediaRef = useRef<HTMLVideoElement | null>(null);
   const mediaIdRef = useRef<string | null>(null);
   const playheadRef = useRef(0);
@@ -23,7 +27,9 @@ export function useMediaPlayer(media: MediaInfo | null, stopAtEnd: number | null
   const mountIdRef = useRef(0);
   const stopAtEndRef = useRef<number | null>(stopAtEnd);
   const stopArmedRef = useRef(false);
+  const loopRangeRef = useRef<{ start: number; end: number } | null>(loopRange);
   stopAtEndRef.current = stopAtEnd;
+  loopRangeRef.current = loopRange;
 
   const [playhead, setPlayheadState] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -142,6 +148,25 @@ export function useMediaPlayer(media: MediaInfo | null, stopAtEnd: number | null
       if (element) {
         const current = Math.min(element.currentTime, duration);
         if (Number.isFinite(current)) {
+          const loop = loopRangeRef.current;
+          if (loop && current >= loop.end) {
+            const loopStart = Math.min(Math.max(loop.start, 0), duration);
+            try {
+              element.currentTime = loopStart;
+            } catch {
+              // Keep the reported position in sync even if the seek is rejected.
+            }
+            playheadRef.current = loopStart;
+            setPlayheadState(loopStart);
+            if (element.paused) {
+              void element.play().catch(() => {
+                stopArmedRef.current = false;
+                setIsPlaying(false);
+              });
+            }
+            frame = requestAnimationFrame(tick);
+            return;
+          }
           const stopAt = stopAtEndRef.current;
           if (stopArmedRef.current && stopAt !== null && current >= stopAt) {
             const stopTime = Math.min(Math.max(stopAt, 0), duration);
@@ -258,6 +283,23 @@ export function useMediaPlayer(media: MediaInfo | null, stopAtEnd: number | null
     setIsPlaying(false);
   }, []);
   const handleEnded = useCallback(() => {
+    const element = mediaRef.current;
+    const loop = loopRangeRef.current;
+    if (element && loop) {
+      const loopStart = Math.min(Math.max(loop.start, 0), media?.duration ?? loop.start);
+      try {
+        element.currentTime = loopStart;
+      } catch {
+        // Fall through to the ended state when the browser rejects the seek.
+      }
+      playheadRef.current = loopStart;
+      setPlayheadState(loopStart);
+      void element.play().catch(() => {
+        stopArmedRef.current = false;
+        setIsPlaying(false);
+      });
+      return;
+    }
     stopArmedRef.current = false;
     setIsPlaying(false);
     const duration = media?.duration ?? 0;

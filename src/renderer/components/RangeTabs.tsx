@@ -1,9 +1,9 @@
 import { ArrowRight, Eye, Plus, Scissors, Trash2 } from "lucide-react";
-import type { ClipSegment, RemovalSegment } from "../../shared/types";
+import type { ClipSegment, RangeTab, RemovalSegment } from "../../shared/types";
 import { formatTime } from "../../shared/time";
 import { useI18n } from "../i18n";
 
-export type RangeTab = "clips" | "removals";
+export type { RangeTab };
 
 interface RangeTabsProps {
   clips: ClipSegment[];

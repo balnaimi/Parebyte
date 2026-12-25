@@ -43,6 +43,7 @@ interface TimelineProps {
   onScrubStart: () => void;
   onSelectionChange: (start: number | null, end: number | null) => void;
   stopAtSelectionEnd: boolean;
+  stopAtSelectionEndDisabled: boolean;
   onToggleStopAtSelectionEnd: () => void;
 }
 
@@ -103,6 +104,7 @@ export function Timeline({
   onScrubStart,
   onSelectionChange,
   stopAtSelectionEnd,
+  stopAtSelectionEndDisabled,
   onToggleStopAtSelectionEnd,
 }: TimelineProps) {
   const { t } = useI18n();
@@ -600,8 +602,12 @@ export function Timeline({
           <span className="timeline-hint">{t("timeline.dragHint")}</span>
         </div>
         <div className="timeline-head-actions">
-          <div className="timeline-option">
-            <span className="timeline-option-label" id={stopAtEndId}>
+          <div className={`timeline-option ${stopAtSelectionEndDisabled ? "is-disabled" : ""}`}>
+            <span
+              className="timeline-option-label"
+              id={stopAtEndId}
+              title={stopAtSelectionEndDisabled ? t("timeline.stopAtEndLooping") : undefined}
+            >
               {t("timeline.stopAtEnd")}
             </span>
             <span className="sr-only" id={stopAtEndHintId}>
@@ -615,7 +621,12 @@ export function Timeline({
               aria-describedby={stopAtEndHintId}
               className={`switch ${stopAtSelectionEnd ? "is-on" : ""}`}
               onClick={onToggleStopAtSelectionEnd}
-              title={t("timeline.stopAtEndHint")}
+              disabled={stopAtSelectionEndDisabled}
+              title={
+                stopAtSelectionEndDisabled
+                  ? t("timeline.stopAtEndLooping")
+                  : t("timeline.stopAtEndHint")
+              }
               data-testid="stop-at-selection-end"
             >
               <span className="switch-thumb" />

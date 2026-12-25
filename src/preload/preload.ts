@@ -18,6 +18,11 @@ const api: ParebyteApi = {
   getAppInfo: () => invokeResult(IPC.appInfo),
   getSettings: () => invokeResult(IPC.settingsGet),
   saveSettings: (patch) => invokeResult(IPC.settingsSet, patch),
+  getSavedSession: () => invokeResult(IPC.sessionGet),
+  saveSession: (session) => invokeResult(IPC.sessionSet, session),
+  saveSessionSync: (session) => {
+    ipcRenderer.sendSync(IPC.sessionSetSync, session);
+  },
   listLocales: () => invokeResult(IPC.localesList),
   getLocale: (code) => invokeResult(IPC.localesGet, code),
   chooseMedia: (labels) => invokeResult(IPC.mediaChoose, labels),

@@ -26,6 +26,7 @@ import { getFfmpegVersion } from "./ffmpeg";
 import { LocaleStore } from "./locales";
 import { MediaService } from "./mediaService";
 import { registerMediaProtocol } from "./protocol";
+import { LastSessionStore } from "./lastSession";
 import { SettingsStore } from "./settings";
 
 protocol.registerSchemesAsPrivileged([
@@ -45,6 +46,7 @@ app.setName(APP_NAME);
 
 let mainWindow: BrowserWindow | null = null;
 let settingsStore: SettingsStore;
+let lastSessionStore: LastSessionStore;
 let localeStore: LocaleStore;
 let mediaService: MediaService;
 let activeWaveform: AbortController | null = null;
@@ -161,6 +163,13 @@ function registerIpcHandlers(): void {
     const updated = await settingsStore.update(patch);
     nativeTheme.themeSource = updated.theme === "light" ? "light" : "dark";
     return updated;
+  });
+  handleIpc(IPC.sessionGet, () => lastSessionStore.load());
+  handleIpc(IPC.sessionSet, async (session: unknown) => {
+    await lastSessionStore.save(session);
+  });
+  ipcMain.on(IPC.sessionSetSync, (event, session: unknown) => {
+    event.returnValue = lastSessionStore.saveSync(session);
   });
 
   handleIpc(IPC.localesList, async (): Promise<LocaleMeta[]> => localeStore.list());
@@ -356,6 +365,7 @@ async function bootstrap(): Promise<void> {
     tempRoot: path.join(app.getPath("temp"), "parebyte"),
   };
   settingsStore = new SettingsStore(app.getPath("userData"));
+  lastSessionStore = new LastSessionStore(app.getPath("userData"));
   localeStore = new LocaleStore(resolveLocaleDirectory());
   const settings = await settingsStore.load();
   nativeTheme.themeSource = settings.theme === "light" ? "light" : "dark";

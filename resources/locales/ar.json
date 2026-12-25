@@ -14,7 +14,9 @@
       "chooseLanguage": "اختيار اللغة",
       "help": "المساعدة والاختصارات",
       "switchToLight": "التبديل إلى المظهر الفاتح",
-      "switchToDark": "التبديل إلى المظهر الداكن"
+      "switchToDark": "التبديل إلى المظهر الداكن",
+      "undo": "تراجع",
+      "redo": "إعادة"
     },
     "common": {
       "cancel": "إلغاء",
@@ -83,7 +85,11 @@
       "unmute": "إلغاء كتم الصوت",
       "volume": "مستوى الصوت",
       "speed": "سرعة التشغيل",
-      "timeLabel": "وقت التشغيل"
+      "timeLabel": "وقت التشغيل",
+      "playFromIn": "تشغيل من نقطة البداية",
+      "loopSelection": "تكرار التحديد",
+      "previousFrame": "الإطار السابق",
+      "nextFrame": "الإطار التالي"
     },
     "selection": {
       "title": "التحديد",
@@ -103,7 +109,9 @@
       "hintInvalid": "يجب أن تكون النهاية بعد البداية.",
       "hintAudioLossless": "يُصدَّر الصوت بتنسيقه الأصلي دون فقدان الجودة.",
       "hintVideoLossless": "تُحاذى قصّات الفيديو مع الإطارات المفتاحية؛ ولا يُعاد ترميز شيء.",
-      "durationTitle": "طول النطاق المحدد"
+      "durationTitle": "طول النطاق المحدد",
+      "snapClipStart": "بداية المقطع",
+      "snapRemovalEnd": "نهاية الإزالة"
     },
     "timeline": {
       "title": "المخطط الزمني",
@@ -125,7 +133,8 @@
       "selectionHandleIn": "ضبط نقطة البداية",
       "selectionHandleOut": "ضبط نقطة النهاية",
       "stopAtEnd": "الإيقاف عند نهاية التحديد",
-      "stopAtEndHint": "إيقاف التشغيل مؤقتًا عند الوصول إلى نهاية النطاق المحدد."
+      "stopAtEndHint": "إيقاف التشغيل مؤقتًا عند الوصول إلى نهاية النطاق المحدد.",
+      "stopAtEndLooping": "أوقف تكرار التحديد لتغيير هذا الخيار."
     },
     "tabs": {
       "ariaLabel": "قوائم المقاطع والأجزاء المحذوفة",
@@ -155,7 +164,8 @@
     },
     "toast": {
       "rangeTooShort": "هذا النطاق قصير جدًا.",
-      "removalCoversAll": "سيؤدي هذا إلى حذف الملف بالكامل. أبقِ جزءًا واحدًا على الأقل."
+      "removalCoversAll": "سيؤدي هذا إلى حذف الملف بالكامل. أبقِ جزءًا واحدًا على الأقل.",
+      "sessionRestored": "تمت استعادة الجلسة السابقة."
     },
     "export": {
       "title": "تصدير ملفات دون فقدان",
@@ -226,7 +236,10 @@
       "formatsAudio": "الصوت: MP3 وM4A وM4B وAAC وWAV وFLAC وOGG وOGA وOpus وAIFF",
       "creditsTitle": "الشكر والتقدير",
       "creditsBody": "بُني باستخدام Electron وReact وFFmpeg وأيقونات Lucide وخطي Inter وNoto Sans Arabic. استُلهمت أفكار التحرير من أدوات القص مفتوحة المصدر التي تحافظ على الجودة مثل LosslessCut.",
-      "versionLine": "Parebyte {version}"
+      "versionLine": "Parebyte {version}",
+      "shortcutUndo": "تراجع",
+      "shortcutRedo": "إعادة",
+      "shortcutFrameStep": "تحريك إطار واحد"
     },
     "errors": {
       "unknown": "حدث خطأ غير متوقع.",

@@ -4,7 +4,7 @@
     "name": "English",
     "direction": "ltr",
     "title": "Parebyte - Lossless audio and video cutter",
-    "description": "Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, video preview, named clips, cut-out export, and an English/Arabic interface on Linux."
+    "description": "Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, precise preview controls, undo/redo, automatic session restore, named clips, cut-out export, and an English/Arabic interface on Linux."
   },
   "messages": {
     "a11y": {
@@ -29,7 +29,7 @@
       "lead": "Parebyte trims, extracts, and joins audio and video with stream copy for common formats. Preview every frame, see the waveform, and export exactly the parts you need.",
       "download": "Download AppImage",
       "source": "View source",
-      "meta": "Linux x64 · Version 1.1.0 · 166 MB",
+      "meta": "Linux x64 · Version 1.2.0 · 166 MB",
       "screenshotAlt": "Parebyte workspace with a video preview, waveform timeline, and named clips"
     },
     "facts": {
@@ -60,15 +60,15 @@
       },
       "timeline": {
         "title": "Keyframe-aware timeline",
-        "body": "See the waveform, zoom in, and drag ranges. Video clip starts snap to the previous keyframe."
+        "body": "See the waveform, zoom in, drag ranges, and preview how keyframes will adjust the exported clip start and removal end."
       },
       "preview": {
         "title": "Video preview",
-        "body": "Scrub and play the source, with an optional stop at the end of the selection. A preview copy is generated when Chromium cannot decode the original directly."
+        "body": "Scrub, step one frame at a time, play from In, and loop or stop at Out. A preview copy is generated when Chromium cannot decode the original directly."
       },
       "clips": {
         "title": "Named clips",
-        "body": "Save several clips from one recording, each with its own name and range."
+        "body": "Save several clips from one recording, each with its own name and range. Undo or redo edits, and saved sessions with clips or removals reopen automatically."
       },
       "cutout": {
         "title": "Cut-out export",
@@ -124,7 +124,7 @@
       "notes": "Release notes",
       "checksum": "SHA-256 checksum",
       "fallbackLabel": "No FUSE? Run:",
-      "meta": "Version 1.1.0 · Linux x64 · 166 MB",
+      "meta": "Version 1.2.0 · Linux x64 · 166 MB",
       "license": "MIT licensed. FFmpeg is bundled under GPL-3.0."
     },
     "footer": {

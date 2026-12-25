@@ -2,6 +2,16 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [1.2.0] - 2026-12-25
+
+### Added
+
+- Automatic workspace session saving and restore. The current file, named clips, removed sections, active tab, selection, and draft clip name are stored locally; a saved workspace with clips or removals reopens on launch and shows a short restored-session notice.
+- Undo and redo for adding or deleting clips and removals, renaming clips, and changing the draft clip name. Header buttons and `Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z`, and `Ctrl/Cmd+Y` shortcuts are available.
+- Selection preview controls: play from In, loop the selected range, and step video by one frame. Frame stepping is also bound to `Alt+Left` and `Alt+Right`. The stop-at-selection switch is disabled while range looping is active.
+- Selection panel now previews the keyframe-adjusted clip start and removal end before saving.
+- Help lists the undo, redo, and frame-step shortcuts.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

@@ -9,6 +9,7 @@ import type {
   MediaInfo,
   PreparedPreview,
   PreviewProgressEvent,
+  SavedSession,
   Settings,
   WaveformData,
 } from "./types";
@@ -26,6 +27,9 @@ export interface ParebyteApi {
   getAppInfo(): Promise<AppInfo>;
   getSettings(): Promise<Settings>;
   saveSettings(patch: Partial<Settings>): Promise<Settings>;
+  getSavedSession(): Promise<SavedSession | null>;
+  saveSession(session: SavedSession): Promise<void>;
+  saveSessionSync(session: SavedSession): void;
   listLocales(): Promise<LocaleMeta[]>;
   getLocale(code: string): Promise<LocaleBundle>;
   chooseMedia(labels: OpenDialogLabels): Promise<MediaInfo | null>;

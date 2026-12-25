@@ -7,7 +7,7 @@
     <meta
       id="meta-description"
       name="description"
-      content="Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, video preview, named clips, cut-out export, and an English/Arabic interface on Linux."
+      content="Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, precise preview controls, undo/redo, automatic session restore, named clips, cut-out export, and an English/Arabic interface on Linux."
     />
     <meta name="theme-color" content="#071018" />
     <meta name="color-scheme" content="dark" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Parebyte - Lossless audio and video cutter" />
     <meta
       property="og:description"
-      content="Preview, trim, and join audio and video without re-encoding. Free, local, and open source for Linux."
+      content="Preview, trim, and join audio and video without re-encoding. Undo edits, restore your session, and export locally on Linux."
     />
     <meta property="og:image" content="https://balnaimi.github.io/Parebyte/screenshots/workspace.png" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -114,7 +114,7 @@
             <div class="hero-actions">
               <a
                 class="button button-primary"
-                href="https://github.com/balnaimi/Parebyte/releases/download/v1.1.0/Parebyte-1.1.0-x86_64.AppImage"
+                href="https://github.com/balnaimi/Parebyte/releases/download/v1.2.0/Parebyte-1.2.0-x86_64.AppImage"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -135,7 +135,7 @@
                 <span data-i18n="hero.source">View source</span>
               </a>
             </div>
-            <p class="hero-meta" data-i18n="hero.meta">Linux x64 · Version 1.1.0 · 166 MB</p>
+            <p class="hero-meta" data-i18n="hero.meta">Linux x64 · Version 1.2.0 · 166 MB</p>
           </div>
 
           <div class="hero-art">
@@ -211,7 +211,7 @@
               </div>
               <h3 data-i18n="features.timeline.title">Keyframe-aware timeline</h3>
               <p data-i18n="features.timeline.body">
-                See the waveform, zoom in, and drag ranges. Video clip starts snap to the previous keyframe.
+                See the waveform, zoom in, drag ranges, and preview how keyframes will adjust the exported clip start and removal end.
               </p>
             </article>
 
@@ -224,8 +224,8 @@
               </div>
               <h3 data-i18n="features.preview.title">Video preview</h3>
               <p data-i18n="features.preview.body">
-                Scrub and play the source, with an optional stop at the end of the selection. A preview copy is
-                generated when Chromium cannot decode the original directly.
+                Scrub, step one frame at a time, play from In, and loop or stop at Out. A preview copy is generated
+                when Chromium cannot decode the original directly.
               </p>
             </article>
 
@@ -237,7 +237,8 @@
               </div>
               <h3 data-i18n="features.clips.title">Named clips</h3>
               <p data-i18n="features.clips.body">
-                Save several clips from one recording, each with its own name and range.
+                Save several clips from one recording, each with its own name and range. Undo or redo edits, and saved
+                sessions with clips or removals reopen automatically.
               </p>
             </article>
 
@@ -393,7 +394,7 @@
               <div class="hero-actions">
                 <a
                   class="button button-primary"
-                  href="https://github.com/balnaimi/Parebyte/releases/download/v1.1.0/Parebyte-1.1.0-x86_64.AppImage"
+                  href="https://github.com/balnaimi/Parebyte/releases/download/v1.2.0/Parebyte-1.2.0-x86_64.AppImage"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -404,7 +405,7 @@
                 </a>
                 <a
                   class="button button-secondary"
-                  href="https://github.com/balnaimi/Parebyte/releases/tag/v1.1.0"
+                  href="https://github.com/balnaimi/Parebyte/releases/tag/v1.2.0"
                   target="_blank"
                   rel="noreferrer"
                   data-i18n="download.notes"
@@ -412,10 +413,10 @@
                 >
               </div>
               <p class="download-meta">
-                <span data-i18n="download.meta">Version 1.1.0 · Linux x64 · 166 MB</span>
+                <span data-i18n="download.meta">Version 1.2.0 · Linux x64 · 166 MB</span>
                 <span class="meta-separator" aria-hidden="true">·</span>
                 <a
-                  href="https://github.com/balnaimi/Parebyte/releases/download/v1.1.0/Parebyte-1.1.0-x86_64.AppImage.sha256"
+                  href="https://github.com/balnaimi/Parebyte/releases/download/v1.2.0/Parebyte-1.2.0-x86_64.AppImage.sha256"
                   target="_blank"
                   rel="noreferrer"
                   data-i18n="download.checksum"
@@ -428,7 +429,7 @@
               </p>
               <div class="fallback">
                 <span class="fallback-label" data-i18n="download.fallbackLabel">No FUSE? Run:</span>
-                <code dir="ltr">APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.1.0-x86_64.AppImage</code>
+                <code dir="ltr">APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.2.0-x86_64.AppImage</code>
               </div>
             </div>
             <div class="download-art" aria-hidden="true">

@@ -19,10 +19,13 @@ export function HelpModal({ appInfo, onClose }: HelpModalProps) {
   const shortcuts = [
     { label: t("help.shortcutOpen"), keys: <><Key>{mod}</Key><span>+</span><Key>O</Key></> },
     { label: t("help.shortcutPlay"), keys: <Key>Space</Key> },
+    { label: t("help.shortcutUndo"), keys: <><Key>{mod}</Key><span>+</span><Key>Z</Key></> },
+    { label: t("help.shortcutRedo"), keys: <><Key>{mod}</Key><span>+</span><Key>Shift</Key><span>+</span><Key>Z</Key></> },
     { label: t("help.shortcutIn"), keys: <Key>I</Key> },
     { label: t("help.shortcutOut"), keys: <Key>O</Key> },
     { label: t("help.shortcutSeek"), keys: <><Key>←</Key><Key>→</Key></> },
     { label: t("help.shortcutSeekFast"), keys: <><Key>Shift</Key><span>+</span><Key>←</Key><Key>→</Key></> },
+    { label: t("help.shortcutFrameStep"), keys: <><Key>Alt</Key><span>+</span><Key>←</Key><Key>→</Key></> },
     { label: t("help.shortcutZoom"), keys: <><Key>{mod}</Key><span>+</span><span>{t("help.scroll")}</span></> },
     { label: t("help.shortcutHelp"), keys: <Key>F1</Key> },
     { label: t("help.shortcutClose"), keys: <Key>Esc</Key> },

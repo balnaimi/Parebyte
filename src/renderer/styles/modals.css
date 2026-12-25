@@ -296,6 +296,11 @@
   background: var(--accent-ink);
 }
 
+.switch:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .export-section-heading {
   display: flex;
   align-items: center;
