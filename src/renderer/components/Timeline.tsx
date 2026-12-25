@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -41,6 +42,8 @@ interface TimelineProps {
   onSeek: (time: number) => void;
   onScrubStart: () => void;
   onSelectionChange: (start: number | null, end: number | null) => void;
+  stopAtSelectionEnd: boolean;
+  onToggleStopAtSelectionEnd: () => void;
 }
 
 interface ContentDrag {
@@ -99,8 +102,12 @@ export function Timeline({
   onSeek,
   onScrubStart,
   onSelectionChange,
+  stopAtSelectionEnd,
+  onToggleStopAtSelectionEnd,
 }: TimelineProps) {
   const { t } = useI18n();
+  const stopAtEndId = useId();
+  const stopAtEndHintId = useId();
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -592,37 +599,60 @@ export function Timeline({
           <span className="panel-title">{t("timeline.title")}</span>
           <span className="timeline-hint">{t("timeline.dragHint")}</span>
         </div>
-        <div className="timeline-tools">
-          <button
-            type="button"
-            className="icon-button small"
-            onClick={() => zoomBy(1 / 1.5)}
-            disabled={zoom <= 1.0001}
-            aria-label={t("timeline.zoomOut")}
-            title={t("timeline.zoomOut")}
-          >
-            <Minus size={16} />
-          </button>
-          <button
-            type="button"
-            className="icon-button small"
-            onClick={() => zoomBy(1.5)}
-            disabled={zoom >= maxZoom - 0.0001}
-            aria-label={t("timeline.zoomIn")}
-            title={t("timeline.zoomIn")}
-          >
-            <Plus size={16} />
-          </button>
-          <button
-            type="button"
-            className="icon-button small"
-            onClick={zoomToFit}
-            disabled={zoom <= 1.0001}
-            aria-label={t("timeline.zoomFit")}
-            title={t("timeline.zoomFit")}
-          >
-            <Maximize2 size={15} />
-          </button>
+        <div className="timeline-head-actions">
+          <div className="timeline-option">
+            <span className="timeline-option-label" id={stopAtEndId}>
+              {t("timeline.stopAtEnd")}
+            </span>
+            <span className="sr-only" id={stopAtEndHintId}>
+              {t("timeline.stopAtEndHint")}
+            </span>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={stopAtSelectionEnd}
+              aria-labelledby={stopAtEndId}
+              aria-describedby={stopAtEndHintId}
+              className={`switch ${stopAtSelectionEnd ? "is-on" : ""}`}
+              onClick={onToggleStopAtSelectionEnd}
+              title={t("timeline.stopAtEndHint")}
+              data-testid="stop-at-selection-end"
+            >
+              <span className="switch-thumb" />
+            </button>
+          </div>
+          <div className="timeline-tools">
+            <button
+              type="button"
+              className="icon-button small"
+              onClick={() => zoomBy(1 / 1.5)}
+              disabled={zoom <= 1.0001}
+              aria-label={t("timeline.zoomOut")}
+              title={t("timeline.zoomOut")}
+            >
+              <Minus size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-button small"
+              onClick={() => zoomBy(1.5)}
+              disabled={zoom >= maxZoom - 0.0001}
+              aria-label={t("timeline.zoomIn")}
+              title={t("timeline.zoomIn")}
+            >
+              <Plus size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-button small"
+              onClick={zoomToFit}
+              disabled={zoom <= 1.0001}
+              aria-label={t("timeline.zoomFit")}
+              title={t("timeline.zoomFit")}
+            >
+              <Maximize2 size={15} />
+            </button>
+          </div>
         </div>
       </div>
       <div className="timeline-viewport">

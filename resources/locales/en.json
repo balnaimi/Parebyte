@@ -123,7 +123,9 @@
       "rulerAria": "Timeline position",
       "regionLabel": "Media timeline",
       "selectionHandleIn": "Adjust in point",
-      "selectionHandleOut": "Adjust out point"
+      "selectionHandleOut": "Adjust out point",
+      "stopAtEnd": "Stop at selection end",
+      "stopAtEndHint": "Pause playback when it reaches the end of the selected range."
     },
     "tabs": {
       "ariaLabel": "Clips and removed sections",
@@ -197,7 +199,7 @@
       "title": "Help and shortcuts",
       "quickStartTitle": "Quick start",
       "step1": "Open an audio or video file with Open media or drag and drop.",
-      "step2": "Drag across the waveform to select a range, or set In and Out with the buttons or the I and O keys.",
+      "step2": "Drag across the waveform to select a range, or set In and Out with the buttons or the I and O keys. Use Space to preview; with Stop at selection end on, playback pauses at Out.",
       "step3": "Name the range and choose Save as clip. Use Mark for removal to cut sections from a joined copy.",
       "step4": "Open Export, review the names, and export. Everything runs locally; nothing is uploaded.",
       "shortcutsTitle": "Keyboard shortcuts",

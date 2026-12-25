@@ -89,6 +89,7 @@ function AppContent({
     start: null,
     end: null,
   });
+  const [stopAtSelectionEnd, setStopAtSelectionEnd] = useState(boot.settings.stopAtSelectionEnd);
   const [clips, setClips] = useState<ClipSegment[]>([]);
   const [removals, setRemovals] = useState<RemovalSegment[]>([]);
   const [activeTab, setActiveTab] = useState<RangeTab>("clips");
@@ -99,7 +100,14 @@ function AppContent({
   const [dropActive, setDropActive] = useState(false);
   const dropCounterRef = useRef(0);
   const { toasts, pushToast, dismissToast } = useToasts();
-  const player = useMediaPlayer(media);
+  const playbackStopAt =
+    stopAtSelectionEnd &&
+    selection.start !== null &&
+    selection.end !== null &&
+    selection.end - selection.start >= MIN_SEGMENT_DURATION
+      ? selection.end
+      : null;
+  const player = useMediaPlayer(media, playbackStopAt);
 
   const hasItems = clips.length > 0 || removals.length > 0;
   const hasModal = helpOpen || exportOpen || Boolean(confirm);
@@ -338,6 +346,14 @@ function AppContent({
     });
   }, [pushError, theme]);
 
+  const toggleStopAtSelectionEnd = useCallback(() => {
+    const next = !stopAtSelectionEnd;
+    setStopAtSelectionEnd(next);
+    void window.parebyte.saveSettings({ stopAtSelectionEnd: next }).catch((error) => {
+      pushError(error);
+    });
+  }, [pushError, stopAtSelectionEnd]);
+
   const handleSelectLocale = useCallback(
     async (code: string) => {
       try {
@@ -555,6 +571,8 @@ function AppContent({
               onSeek={player.seekTo}
               onScrubStart={player.pause}
               onSelectionChange={handleSelectionChange}
+              stopAtSelectionEnd={stopAtSelectionEnd}
+              onToggleStopAtSelectionEnd={toggleStopAtSelectionEnd}
             />
           </section>
           <aside className="sidebar">

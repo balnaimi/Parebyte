@@ -8,7 +8,7 @@ Parebyte lets you preview a recording, pick exact ranges on a waveform timeline,
 
 The name is pronounced *pair-bite*: **pare** means to trim away the outer edge, and **byte** recalls the bit-exact copy the app makes.
 
-The interface is available in English and Arabic, starts in English, and remembers your language and theme.
+The interface is available in English and Arabic, starts in English, and remembers your language, theme, and playback options.
 
 The public website is English by default and has a language button that switches the full page to Arabic.
 
@@ -25,6 +25,7 @@ The public website is English by default and has a language button that switches
 - Drag and drop anywhere in the window, or use the native file picker.
 - Local output names, collision handling, and optional overwrite switch.
 - Progress, cancellation, and validation of every exported file.
+- Optional stop at the end of the selected range during preview; the switch is on by default in the timeline header.
 - English and Arabic interface with right-to-left layout. Arabic app strings live only in `resources/locales/ar.json`.
 - Dark and light themes; language and theme persist between launches.
 - All processing is local; the app does not upload or download media.
@@ -46,8 +47,8 @@ Download the latest release from [GitHub Releases](https://github.com/balnaimi/P
 For a local build, run `npm run dist` (see [Build the AppImage](#build-the-appimage)); the output is `release/Parebyte-<version>-x86_64.AppImage`.
 
 ```bash
-chmod +x Parebyte-1.0.0-x86_64.AppImage
-./Parebyte-1.0.0-x86_64.AppImage
+chmod +x Parebyte-1.1.0-x86_64.AppImage
+./Parebyte-1.1.0-x86_64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime with a zstd-compressed SquashFS, so
@@ -56,7 +57,7 @@ system's FUSE stack. If `/dev/fuse` is unavailable, for example inside a
 restricted container, use the runtime's extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.0.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.1.0-x86_64.AppImage
 ```
 
 That fallback is fast with the zstd-compressed image: on the development
@@ -121,7 +122,7 @@ npm run test:e2e        # Playwright Electron tests, needs a display
 
 On a headless machine, run the desktop tests with a virtual display, for example `xvfb-run -a npm run test:e2e`.
 
-The unit suite covers time formatting/parsing, range math, naming, playback classification, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, help, theme persistence, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
+The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, help, theme persistence, stop-at-selection playback, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
 
 ### Build the AppImage
 
@@ -129,7 +130,7 @@ The unit suite covers time formatting/parsing, range math, naming, playback clas
 npm run dist
 ```
 
-The build writes `release/Parebyte-1.0.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
+The build writes `release/Parebyte-1.1.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
 
 ## Architecture
 

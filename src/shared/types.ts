@@ -119,6 +119,7 @@ export type ThemeName = "dark" | "light";
 export interface Settings {
   locale: string;
   theme: ThemeName;
+  stopAtSelectionEnd: boolean;
 }
 
 export interface LocaleMeta {

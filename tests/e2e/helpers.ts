@@ -45,6 +45,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<AppHandle>
   const settings: Settings = {
     locale: options.locale ?? "en",
     theme: "dark",
+    stopAtSelectionEnd: true,
     ...options.settings,
   };
   if (options.settings || options.locale) {

@@ -5,6 +5,7 @@ import type { Settings, ThemeName } from "../shared/types";
 export const DEFAULT_SETTINGS: Settings = {
   locale: "en",
   theme: "dark",
+  stopAtSelectionEnd: true,
 };
 
 function normalizeSettings(input: unknown): Settings {
@@ -14,7 +15,8 @@ function normalizeSettings(input: unknown): Settings {
       ? value.locale
       : DEFAULT_SETTINGS.locale;
   const theme: ThemeName = value.theme === "light" ? "light" : "dark";
-  return { locale, theme };
+  const stopAtSelectionEnd = value.stopAtSelectionEnd !== false;
+  return { locale, theme, stopAtSelectionEnd };
 }
 
 export class SettingsStore {

@@ -14,13 +14,16 @@ interface PreviewProgressEvent {
   percent: number;
 }
 
-export function useMediaPlayer(media: MediaInfo | null) {
+export function useMediaPlayer(media: MediaInfo | null, stopAtEnd: number | null = null) {
   const mediaRef = useRef<HTMLVideoElement | null>(null);
   const mediaIdRef = useRef<string | null>(null);
   const playheadRef = useRef(0);
   const previewRef = useRef<PreviewSource | null>(null);
   const proxyRequestedForRef = useRef<string | null>(null);
   const mountIdRef = useRef(0);
+  const stopAtEndRef = useRef<number | null>(stopAtEnd);
+  const stopArmedRef = useRef(false);
+  stopAtEndRef.current = stopAtEnd;
 
   const [playhead, setPlayheadState] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -89,6 +92,7 @@ export function useMediaPlayer(media: MediaInfo | null) {
     mediaIdRef.current = media?.id ?? null;
     proxyRequestedForRef.current = null;
     playheadRef.current = 0;
+    stopArmedRef.current = false;
     setPlayheadState(0);
     setIsPlaying(false);
     setPreviewProgress(0);
@@ -117,6 +121,17 @@ export function useMediaPlayer(media: MediaInfo | null) {
     return unsubscribe;
   }, []);
 
+  // Arm the selection-end stop for the current playback position. The armed
+  // state is recalculated when playback or the selected range changes.
+  useEffect(() => {
+    if (!isPlaying) {
+      stopArmedRef.current = false;
+      return;
+    }
+    const stopAt = stopAtEndRef.current;
+    stopArmedRef.current = stopAt !== null && playheadRef.current < stopAt;
+  }, [isPlaying, stopAtEnd]);
+
   // Keep the media element synchronized with playback state.
   useEffect(() => {
     if (!isPlaying) return;
@@ -127,6 +142,21 @@ export function useMediaPlayer(media: MediaInfo | null) {
       if (element) {
         const current = Math.min(element.currentTime, duration);
         if (Number.isFinite(current)) {
+          const stopAt = stopAtEndRef.current;
+          if (stopArmedRef.current && stopAt !== null && current >= stopAt) {
+            const stopTime = Math.min(Math.max(stopAt, 0), duration);
+            stopArmedRef.current = false;
+            element.pause();
+            try {
+              element.currentTime = stopTime;
+            } catch {
+              // Keep the reported position in sync even if the seek is rejected.
+            }
+            playheadRef.current = stopTime;
+            setPlayheadState(stopTime);
+            setIsPlaying(false);
+            return;
+          }
           playheadRef.current = current;
           setPlayheadState(current);
         }
@@ -218,9 +248,17 @@ export function useMediaPlayer(media: MediaInfo | null) {
     if (previewStatus === "loading") setPreviewStatus("ready");
   }, [previewStatus]);
 
-  const handlePlay = useCallback(() => setIsPlaying(true), []);
-  const handlePause = useCallback(() => setIsPlaying(false), []);
+  const handlePlay = useCallback(() => {
+    const stopAt = stopAtEndRef.current;
+    stopArmedRef.current = stopAt !== null && playheadRef.current < stopAt;
+    setIsPlaying(true);
+  }, []);
+  const handlePause = useCallback(() => {
+    stopArmedRef.current = false;
+    setIsPlaying(false);
+  }, []);
   const handleEnded = useCallback(() => {
+    stopArmedRef.current = false;
     setIsPlaying(false);
     const duration = media?.duration ?? 0;
     playheadRef.current = duration;
@@ -232,6 +270,7 @@ export function useMediaPlayer(media: MediaInfo | null) {
     const current = previewRef.current;
     if (!current) return;
     if (current.isProxy) {
+      stopArmedRef.current = false;
       setPreviewStatus("error");
       setPreviewErrorCode("previewFailed");
       setIsPlaying(false);

@@ -2,6 +2,13 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- Added a persisted **Stop at selection end** switch to the timeline header. Playback stops at the selected Out point by default so the end of a range can be checked in place; switch it off to let playback continue past the selection.
+- Older settings files automatically enable the new option when they are loaded.
+
 ## [1.0.0] - 2026-12-25
 
 Initial public release.
