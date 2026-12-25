@@ -194,7 +194,8 @@ button:disabled {
 .export-job-list,
 .empty-main,
 .shortcut-grid,
-.help-content,
+.guide-content,
+.guide-nav,
 .timeline-scroll,
 pre {
   scrollbar-color: var(--scroll-thumb) transparent;
@@ -204,6 +205,8 @@ pre {
 .modal-body::-webkit-scrollbar,
 .export-job-list::-webkit-scrollbar,
 .empty-main::-webkit-scrollbar,
+.guide-content::-webkit-scrollbar,
+.guide-nav::-webkit-scrollbar,
 .timeline-scroll::-webkit-scrollbar,
 pre::-webkit-scrollbar {
   width: 8px;
@@ -214,6 +217,8 @@ pre::-webkit-scrollbar {
 .modal-body::-webkit-scrollbar-thumb,
 .export-job-list::-webkit-scrollbar-thumb,
 .empty-main::-webkit-scrollbar-thumb,
+.guide-content::-webkit-scrollbar-thumb,
+.guide-nav::-webkit-scrollbar-thumb,
 .timeline-scroll::-webkit-scrollbar-thumb,
 pre::-webkit-scrollbar-thumb {
   background: var(--scroll-thumb);
@@ -226,6 +231,8 @@ pre::-webkit-scrollbar-thumb {
 .modal-body::-webkit-scrollbar-thumb:hover,
 .export-job-list::-webkit-scrollbar-thumb:hover,
 .empty-main::-webkit-scrollbar-thumb:hover,
+.guide-content::-webkit-scrollbar-thumb:hover,
+.guide-nav::-webkit-scrollbar-thumb:hover,
 .timeline-scroll::-webkit-scrollbar-thumb:hover,
 pre::-webkit-scrollbar-thumb:hover {
   background: var(--scroll-thumb-hover);
@@ -291,6 +298,13 @@ pre::-webkit-scrollbar-thumb:hover {
 }
 
 .primary-button.large {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+
+.secondary-button.large {
   height: 48px;
   padding: 0 22px;
   border-radius: 13px;

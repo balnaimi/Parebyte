@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, CircleHelp, Globe, Moon, Redo2, Sun, Undo2 } from "lucide-react";
+import { BookOpen, Check, ChevronDown, Globe, Moon, Redo2, Sun, Undo2 } from "lucide-react";
 import type { LocaleMeta, ThemeName } from "../../shared/types";
 import { useI18n } from "../i18n";
 import { BrandMark } from "./BrandMark";
@@ -9,7 +9,7 @@ interface HeaderProps {
   theme: ThemeName;
   onSelectLocale: (code: string) => void;
   onToggleTheme: () => void;
-  onOpenHelp: () => void;
+  onOpenGuide: () => void;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -21,7 +21,7 @@ export function Header({
   theme,
   onSelectLocale,
   onToggleTheme,
-  onOpenHelp,
+  onOpenGuide,
   canUndo,
   canRedo,
   onUndo,
@@ -139,12 +139,12 @@ export function Header({
         <button
           type="button"
           className="header-button icon-only"
-          onClick={onOpenHelp}
-          aria-label={t("header.help")}
-          title={t("header.help")}
-          data-testid="help-button"
+          onClick={onOpenGuide}
+          aria-label={t("header.guide")}
+          title={t("header.guide")}
+          data-testid="guide-button"
         >
-          <CircleHelp size={18} aria-hidden="true" />
+          <BookOpen size={18} aria-hidden="true" />
         </button>
       </div>
     </header>

@@ -8,7 +8,7 @@ Parebyte lets you preview a recording, pick exact ranges on a waveform timeline,
 
 The name is pronounced *pair-bite*: **pare** means to trim away the outer edge, and **byte** recalls the bit-exact copy the app makes.
 
-The interface is available in English and Arabic, starts in English, and remembers your language, theme, playback options, and saved workspace.
+The interface is available in English and Arabic, starts in English, and remembers your language, theme, playback options, and saved workspace. A built-in user guide is available in both languages.
 
 The public website is English by default and has a language button that switches the full page to Arabic.
 
@@ -22,6 +22,7 @@ The public website is English by default and has a language button that switches
 - Cut-out export: mark one or more sections for removal and join the remaining parts into one file.
 - Stream-copy export for MP4, MOV, M4V, MKV, WebM, AVI, MP3, M4A, M4B, AAC, WAV, OGG, OGA, Opus, AIFF, and AIF.
 - Precise preview controls: play from In, loop the selected range, frame-step video, and optionally stop at Out.
+- Built-in user guide with a workspace tour, five-step workflow, playback and selection help, export and format notes, session and undo scope, shortcuts, and troubleshooting. Open it from the empty screen, the top-bar book button, or F1.
 - Undo and redo for adding or deleting clips and removals, renaming clips, and draft clip names, with header buttons and keyboard shortcuts.
 - Keyframe snap preview in the Selection panel before saving a clip or removal.
 - Automatic workspace session: the current file, clips, removals, active tab, selection, and draft clip name are saved. A workspace containing clips or removals is restored on launch.
@@ -29,7 +30,7 @@ The public website is English by default and has a language button that switches
 - Drag and drop anywhere in the window, or use the native file picker.
 - Local output names, collision handling, and optional overwrite switch.
 - Progress, cancellation, and validation of every exported file.
-- English and Arabic interface with right-to-left layout. Arabic app strings live only in `resources/locales/ar.json`.
+- English and Arabic interface with right-to-left layout. Arabic app strings live only in `resources/locales/ar.json`; the user guide is translated into both languages.
 - Dark and light themes; language, theme, playback preferences, and the saved workspace persist between launches.
 - All processing is local; the app does not upload or download media.
 
@@ -50,8 +51,8 @@ Download the latest release from [GitHub Releases](https://github.com/balnaimi/P
 For a local build, run `npm run dist` (see [Build the AppImage](#build-the-appimage)); the output is `release/Parebyte-<version>-x86_64.AppImage`.
 
 ```bash
-chmod +x Parebyte-1.2.0-x86_64.AppImage
-./Parebyte-1.2.0-x86_64.AppImage
+chmod +x Parebyte-1.3.0-x86_64.AppImage
+./Parebyte-1.3.0-x86_64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime with a zstd-compressed SquashFS, so
@@ -60,7 +61,7 @@ system's FUSE stack. If `/dev/fuse` is unavailable, for example inside a
 restricted container, use the runtime's extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.2.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.3.0-x86_64.AppImage
 ```
 
 That fallback is fast with the zstd-compressed image: on the development
@@ -127,7 +128,7 @@ npm run test:e2e        # Playwright Electron tests, needs a display
 
 On a headless machine, run the desktop tests with a virtual display, for example `xvfb-run -a npm run test:e2e`.
 
-The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, help, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
+The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
 
 ### Build the AppImage
 
@@ -135,13 +136,13 @@ The unit suite covers time formatting/parsing, range math, naming, playback clas
 npm run dist
 ```
 
-The build writes `release/Parebyte-1.2.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
+The build writes `release/Parebyte-1.3.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
 
 ## Architecture
 
 - `src/main` - Electron main process: window setup, settings, saved workspace session storage, locale loading, IPC, media probing, work copies, proxy previews, and export.
 - `src/preload` - context-isolated API bridge. The preload is bundled by esbuild because sandboxed preload scripts cannot require local modules.
-- `src/renderer` - React 19 renderer: empty state, header, preview, waveform timeline, selection/list panels, export dialog, help.
+- `src/renderer` - React 19 renderer: empty state, header, preview, waveform timeline, selection/list panels, export dialog, user guide.
 - `src/shared` - shared types, IPC channel names, time/range/naming logic.
 - `resources/locales` - `en.json` and `ar.json`. The renderer fetches them through IPC from disk; they are not compiled into the renderer bundle.
 - `vendor/bin/ffprobe` - matching FFprobe 7.0.2 binary. `scripts/fetch-ffprobe.mjs` downloads it again if the asset is missing.

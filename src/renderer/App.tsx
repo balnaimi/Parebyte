@@ -19,7 +19,7 @@ import { EmptyState } from "./components/EmptyState";
 import { ExportFooter } from "./components/ExportFooter";
 import { ExportModal } from "./components/ExportModal";
 import { Header } from "./components/Header";
-import { HelpModal } from "./components/HelpModal";
+import { GuideModal } from "./components/GuideModal";
 import { MediaPreview } from "./components/MediaPreview";
 import { RangeTabs, type RangeTab } from "./components/RangeTabs";
 import { SelectionCard } from "./components/SelectionCard";
@@ -98,7 +98,7 @@ function AppContent({
   const [removals, setRemovals] = useState<RemovalSegment[]>([]);
   const [activeTab, setActiveTab] = useState<RangeTab>("clips");
   const [clipName, setClipName] = useState("");
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
   const [dropActive, setDropActive] = useState(false);
@@ -139,7 +139,7 @@ function AppContent({
   });
 
   const hasItems = clips.length > 0 || removals.length > 0;
-  const hasModal = helpOpen || exportOpen || Boolean(confirm);
+  const hasModal = guideOpen || exportOpen || Boolean(confirm);
 
   const pushError = useCallback(
     (error: unknown) => {
@@ -177,7 +177,7 @@ function AppContent({
       setClipName("");
     }
     setLoopSelection(false);
-    setHelpOpen(false);
+    setGuideOpen(false);
     setExportOpen(false);
     setConfirm(null);
   }, []);
@@ -497,7 +497,7 @@ function AppContent({
     hasMedia: boolean;
     canPlay: boolean;
     requestOpenMedia: () => void;
-    openHelp: () => void;
+    openGuide: () => void;
     togglePlay: () => void;
     setIn: () => void;
     setOut: () => void;
@@ -510,7 +510,7 @@ function AppContent({
     hasMedia: false,
     canPlay: false,
     requestOpenMedia: () => undefined,
-    openHelp: () => undefined,
+    openGuide: () => undefined,
     togglePlay: () => undefined,
     setIn: () => undefined,
     setOut: () => undefined,
@@ -524,7 +524,7 @@ function AppContent({
     hasMedia: Boolean(media),
     canPlay: Boolean(media) && player.previewStatus === "ready",
     requestOpenMedia,
-    openHelp: () => setHelpOpen(true),
+    openGuide: () => setGuideOpen(true),
     togglePlay: player.togglePlay,
     setIn: setInAtPlayhead,
     setOut: setOutAtPlayhead,
@@ -556,7 +556,7 @@ function AppContent({
       }
       if (event.key === "F1" && !event.repeat) {
         event.preventDefault();
-        hotkeys.openHelp();
+        hotkeys.openGuide();
         return;
       }
       if (isEditable) return;
@@ -573,7 +573,7 @@ function AppContent({
       }
       if (event.key === "?" && !event.repeat) {
         event.preventDefault();
-        hotkeys.openHelp();
+        hotkeys.openGuide();
         return;
       }
       if ((event.code === "Space" || event.key === " ") && !event.repeat) {
@@ -696,7 +696,7 @@ function AppContent({
           void handleSelectLocale(code);
         }}
         onToggleTheme={toggleTheme}
-        onOpenHelp={() => setHelpOpen(true)}
+        onOpenGuide={() => setGuideOpen(true)}
         canUndo={history.canUndo}
         canRedo={history.canRedo}
         onUndo={history.undo}
@@ -780,11 +780,11 @@ function AppContent({
         </main>
       ) : (
         <main className="empty-main">
-          <EmptyState onOpen={requestOpenMedia} busy={mediaLoading} />
+          <EmptyState onOpen={requestOpenMedia} onOpenGuide={() => setGuideOpen(true)} busy={mediaLoading} />
         </main>
       )}
 
-      {helpOpen ? <HelpModal appInfo={boot.appInfo} onClose={() => setHelpOpen(false)} /> : null}
+      {guideOpen ? <GuideModal appInfo={boot.appInfo} onClose={() => setGuideOpen(false)} /> : null}
 
       {exportOpen && media ? (
         <ExportModal

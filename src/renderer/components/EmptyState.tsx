@@ -1,9 +1,10 @@
-import { AudioLines, Download, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import { AudioLines, BookOpen, Download, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import { useI18n } from "../i18n";
 import { HeroVisual } from "./HeroVisual";
 
 interface EmptyStateProps {
   onOpen: () => void;
+  onOpenGuide: () => void;
   busy: boolean;
 }
 
@@ -11,7 +12,7 @@ function FeatureIcon({ children }: { children: React.ReactNode }) {
   return <span className="feature-icon" aria-hidden="true">{children}</span>;
 }
 
-export function EmptyState({ onOpen, busy }: EmptyStateProps) {
+export function EmptyState({ onOpen, onOpenGuide, busy }: EmptyStateProps) {
   const { t } = useI18n();
   return (
     <section className="empty-state" data-testid="empty-state">
@@ -33,6 +34,15 @@ export function EmptyState({ onOpen, busy }: EmptyStateProps) {
             >
               <Download size={18} aria-hidden="true" />
               <span>{t("empty.open")}</span>
+            </button>
+            <button
+              type="button"
+              className="secondary-button large"
+              onClick={onOpenGuide}
+              data-testid="empty-guide"
+            >
+              <BookOpen size={18} aria-hidden="true" />
+              <span>{t("empty.guide")}</span>
             </button>
             <span className="drop-hint">{t("empty.dropHint")}</span>
           </div>

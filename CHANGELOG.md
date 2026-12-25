@@ -2,6 +2,18 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [1.3.0] - 2026-12-25
+
+### Added
+
+- Added a complete built-in user guide. It covers the five-step first workflow, the workspace layout, selecting and previewing ranges, clips and removals, export and lossless formats, session and undo behavior, keyboard shortcuts, and troubleshooting.
+- The guide has section navigation, a responsive scrolling content area, and dedicated English and Arabic text.
+- The guide opens from the book button in the top bar, the **Open user guide** button on the empty screen, and the `F1` shortcut.
+
+### Changed
+
+- The previous Help and shortcuts dialog was expanded into the full user guide; the existing shortcut, lossless, format, and credits information remain available inside it.
+
 ## [1.2.0] - 2026-12-25
 
 ### Added

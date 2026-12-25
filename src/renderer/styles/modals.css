@@ -719,56 +719,208 @@
   font-size: 12px;
 }
 
-/* Help modal */
-.help-content {
-  display: flex;
-  flex-direction: column;
-  gap: 21px;
+/* User guide modal */
+[data-testid="guide-modal"] {
+  height: min(86vh, 760px);
 }
 
-.help-content section {
+[data-testid="guide-modal"] .modal-body {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
+  padding: 0;
+  overflow: hidden;
 }
 
-.help-content h3 {
+.guide-layout {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+
+.guide-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 10px;
+  overflow-y: auto;
+  border-inline-end: 1px solid var(--border);
+  background: color-mix(in srgb, var(--panel-2) 52%, transparent);
+}
+
+.guide-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.guide-nav-button:hover {
+  background: var(--panel-2);
+  color: var(--text-soft);
+}
+
+.guide-nav-button.is-active {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.guide-nav-button:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: 1px;
+}
+
+.guide-nav-button svg {
+  flex: none;
+  color: var(--accent);
+  opacity: 0.82;
+}
+
+.guide-content {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 24px;
+  outline: none;
+}
+
+.guide-content:focus-visible {
+  outline: 2px solid var(--accent-border);
+  outline-offset: -2px;
+}
+
+.guide-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-section h3 {
   margin: 0;
   color: var(--text);
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.guide-section h4 {
+  margin: 8px 0 0;
+  color: var(--text-soft);
   font-size: 12.5px;
   font-weight: 650;
 }
 
-.help-content p {
+.guide-section p {
   margin: 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.guide-steps,
+.guide-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 19px;
   color: var(--text-muted);
   font-size: 11.5px;
   line-height: 1.65;
 }
 
-.help-steps,
-.help-bullets {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin: 0;
-  padding-inline-start: 19px;
-  color: var(--text-muted);
-  font-size: 11.5px;
-  line-height: 1.6;
-}
-
-.help-steps {
+.guide-steps {
   color: var(--text-soft);
 }
 
-.help-steps li::marker {
+.guide-steps li::marker {
   color: var(--accent);
   font-weight: 650;
 }
 
-.help-bullets li::marker {
+.guide-list li::marker {
   color: var(--text-dim);
+}
+
+.guide-list strong {
+  color: var(--text-soft);
+  font-weight: 650;
+}
+
+.guide-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text-soft);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.guide-tip svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.guide-meta {
+  color: var(--text-dim);
+  font-size: 10.5px;
+  line-height: 1.6;
+}
+
+.guide-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.guide-faq-item h4 {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.guide-faq-item p {
+  margin: 3px 0 0;
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+.guide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.guide-version {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--text-dim);
+  font-size: 10.5px;
 }
 
 .shortcut-grid {
@@ -813,18 +965,6 @@ kbd {
   font-size: 10px;
   line-height: 1;
   box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
-}
-
-.help-version {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px 9px;
-  margin-top: 18px;
-  padding-top: 13px;
-  border-top: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 10.5px;
 }
 
 @media (max-width: 700px) {

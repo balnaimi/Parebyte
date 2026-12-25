@@ -3,7 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { launchApp, readLocaleMessages } from "./helpers";
 
-test("starts in English, switches to Arabic, toggles theme, and closes help with Escape", async () => {
+test("starts in English, switches to Arabic, toggles theme, and closes the user guide with Escape", async () => {
   const handle = await launchApp();
   const { page } = handle;
   try {
@@ -28,12 +28,12 @@ test("starts in English, switches to Arabic, toggles theme, and closes help with
     const arabicEmpty = arabic.messages.empty as Record<string, unknown>;
     await expect(page.getByRole("heading", { name: String(arabicEmpty.title) })).toBeVisible();
 
-    await page.getByTestId("help-button").click();
-    await expect(page.getByTestId("help-modal")).toBeVisible();
-    const arabicHelp = arabic.messages.help as Record<string, unknown>;
-    await expect(page.getByTestId("help-modal").getByRole("heading", { name: String(arabicHelp.title) })).toBeVisible();
+    await page.getByTestId("guide-button").click();
+    await expect(page.getByTestId("guide-modal")).toBeVisible();
+    const arabicGuide = arabic.messages.guide as Record<string, unknown>;
+    await expect(page.getByTestId("guide-modal").getByRole("heading", { name: String(arabicGuide.title) })).toBeVisible();
     await page.keyboard.press("Escape");
-    await expect(page.getByTestId("help-modal")).toHaveCount(0);
+    await expect(page.getByTestId("guide-modal")).toHaveCount(0);
 
     await expect
       .poll(async () => JSON.parse(await fs.readFile(handle.settingsFile, "utf8")) as { locale?: string }, { timeout: 5000 })
