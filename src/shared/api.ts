@@ -11,6 +11,7 @@ import type {
   PreviewProgressEvent,
   SavedSession,
   Settings,
+  UpdateState,
   WaveformData,
 } from "./types";
 
@@ -41,7 +42,12 @@ export interface ParebyteApi {
   startExport(request: ExportRequest, exportId: string): Promise<ExportResult>;
   cancelExport(exportId: string): Promise<boolean>;
   showInFolder(filePath: string): Promise<void>;
+  getUpdateState(): Promise<UpdateState>;
+  checkForUpdates(): Promise<UpdateState>;
+  startUpdateDownload(): Promise<void>;
+  cancelUpdateDownload(): Promise<boolean>;
   getPathForFile(file: File): string;
   onExportProgress(listener: (event: ExportProgressEvent) => void): () => void;
   onPreviewProgress(listener: (event: PreviewProgressEvent) => void): () => void;
+  onUpdateState(listener: (state: UpdateState) => void): () => void;
 }

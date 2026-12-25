@@ -35,6 +35,8 @@ export interface LaunchOptions {
   locale?: "en" | "ar";
   /** Reuse an existing profile directory so a test can relaunch the app. */
   profileRoot?: string;
+  /** Additional environment variables for a test-specific app instance. */
+  env?: Record<string, string>;
 }
 
 export async function launchApp(options: LaunchOptions = {}): Promise<AppHandle> {
@@ -61,6 +63,7 @@ export async function launchApp(options: LaunchOptions = {}): Promise<AppHandle>
     ...process.env,
     XDG_CONFIG_HOME: configRoot,
     XDG_CACHE_HOME: cacheRoot,
+    ...options.env,
   };
   const app = await electron.launch({
     args: [".", "--ozone-platform=x11", "--disable-gpu"],

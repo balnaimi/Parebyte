@@ -7,6 +7,7 @@ import {
   LifeBuoy,
   Lightbulb,
   ListVideo,
+  RefreshCw,
   Rocket,
   Scissors,
   Upload,
@@ -27,6 +28,7 @@ const GUIDE_SECTIONS = [
   { id: "lists", labelKey: "guide.nav.lists", icon: ListVideo },
   { id: "export", labelKey: "guide.nav.export", icon: Upload },
   { id: "session", labelKey: "guide.nav.session", icon: History },
+  { id: "updates", labelKey: "guide.nav.updates", icon: RefreshCw },
   { id: "shortcuts", labelKey: "guide.nav.shortcuts", icon: Keyboard },
   { id: "troubleshooting", labelKey: "guide.nav.troubleshooting", icon: LifeBuoy },
 ] as const;
@@ -162,6 +164,20 @@ export function GuideModal({ appInfo, onClose }: GuideModalProps) {
             <li>{t("guide.session.undo")}</li>
             <li>{t("guide.session.history")}</li>
             <li>{t("guide.session.settings")}</li>
+          </ul>
+        </section>
+      );
+      break;
+    case "updates":
+      sectionContent = (
+        <section className="guide-section">
+          <h3 data-testid="guide-section-heading">{t("guide.updates.heading")}</h3>
+          <p>{t("guide.updates.intro")}</p>
+          <ul className="guide-list">
+            <li>{t("guide.updates.bullet1")}</li>
+            <li>{t("guide.updates.bullet2")}</li>
+            <li>{t("guide.updates.bullet3")}</li>
+            <li>{t("guide.updates.bullet4")}</li>
           </ul>
         </section>
       );

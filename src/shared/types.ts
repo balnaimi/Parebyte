@@ -164,6 +164,37 @@ export interface AppInfo {
   ffmpegVersion: string;
 }
 
+export type UpdateCheckStatus = "idle" | "checking" | "available" | "up-to-date" | "error";
+
+export type UpdateDownloadStatus = "idle" | "downloading" | "verifying" | "downloaded" | "error";
+
+export interface UpdateRelease {
+  version: string;
+  tag: string;
+  assetName: string;
+  assetUrl: string;
+  assetSize: number;
+  checksumUrl: string;
+}
+
+export interface UpdateDownloadState {
+  status: UpdateDownloadStatus;
+  progress: number;
+  received: number;
+  total: number;
+  fileName: string | null;
+  filePath: string | null;
+  errorCode: string | null;
+}
+
+export interface UpdateState {
+  status: UpdateCheckStatus;
+  currentVersion: string;
+  release: UpdateRelease | null;
+  errorCode: string | null;
+  download: UpdateDownloadState;
+}
+
 export interface SelectedMedia {
   path: string;
 }

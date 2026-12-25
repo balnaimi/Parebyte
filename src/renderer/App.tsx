@@ -10,6 +10,7 @@ import type {
   SavedSession,
   Settings,
   ThemeName,
+  UpdateState,
   WaveformData,
 } from "../shared/types";
 import { MIN_SEGMENT_DURATION, effectiveClipRange, effectiveRemovalRange, mergeRemovalSegments, computeKeptParts, mergeRanges } from "../shared/segments";
@@ -25,6 +26,7 @@ import { RangeTabs, type RangeTab } from "./components/RangeTabs";
 import { SelectionCard } from "./components/SelectionCard";
 import { Timeline } from "./components/Timeline";
 import { Toasts } from "./components/Toasts";
+import { UpdateBanner } from "./components/UpdateBanner";
 import { toUiError, shortenDetail } from "./errors";
 import { useMediaPlayer } from "./hooks/useMediaPlayer";
 import { useToasts } from "./hooks/useToasts";
@@ -100,6 +102,8 @@ function AppContent({
   const [clipName, setClipName] = useState("");
   const [guideOpen, setGuideOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
+  const [updateState, setUpdateState] = useState<UpdateState | null>(null);
+  const [dismissedUpdateVersion, setDismissedUpdateVersion] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<ConfirmRequest | null>(null);
   const [dropActive, setDropActive] = useState(false);
   const dropCounterRef = useRef(0);
@@ -140,6 +144,12 @@ function AppContent({
 
   const hasItems = clips.length > 0 || removals.length > 0;
   const hasModal = guideOpen || exportOpen || Boolean(confirm);
+  const updateChecking = updateState?.status === "checking";
+  const updateDownloadActive =
+    updateState?.download.status === "downloading" || updateState?.download.status === "verifying";
+  const updateBusy = updateChecking || updateDownloadActive;
+  const updateBannerState =
+    updateState?.release && updateState.release.version !== dismissedUpdateVersion ? updateState : null;
 
   const pushError = useCallback(
     (error: unknown) => {
@@ -236,6 +246,23 @@ function AppContent({
       cancelled = true;
     };
   }, [activateMedia, boot.savedSession, pushToast]);
+
+  useEffect(() => {
+    let active = true;
+    const unsubscribe = window.parebyte.onUpdateState((state) => {
+      if (active) setUpdateState(state);
+    });
+    void window.parebyte
+      .getUpdateState()
+      .then((state) => {
+        if (active) setUpdateState(state);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     if (!media) return;
@@ -486,6 +513,50 @@ function AppContent({
     [onChangeLocale, pushError],
   );
 
+  const localizedUpdateError = useCallback(
+    (code: string | null, fallbackKey: string) => {
+      const key = `errors.${code ?? ""}`;
+      const message = t(key);
+      return message === key ? t(fallbackKey) : message;
+    },
+    [t],
+  );
+
+  const checkUpdates = useCallback(async () => {
+    try {
+      const result = await window.parebyte.checkForUpdates();
+      setUpdateState(result);
+      if (result.status === "available") {
+        setDismissedUpdateVersion(null);
+      } else if (result.status === "up-to-date") {
+        pushToast("info", t("updates.upToDate", { version: result.currentVersion }));
+      } else if (result.status === "error") {
+        pushToast("error", localizedUpdateError(result.errorCode, "errors.updateCheckFailed"));
+      }
+    } catch (error) {
+      pushError(error);
+    }
+  }, [localizedUpdateError, pushError, pushToast, t]);
+
+  const startUpdateDownload = useCallback(() => {
+    void window.parebyte.startUpdateDownload().catch((error) => pushError(error));
+  }, [pushError]);
+
+  const cancelUpdateDownload = useCallback(() => {
+    void window.parebyte.cancelUpdateDownload().catch((error) => pushError(error));
+  }, [pushError]);
+
+  const showUpdateInFolder = useCallback(
+    (filePath: string) => {
+      void window.parebyte.showInFolder(filePath).catch((error) => pushError(error));
+    },
+    [pushError],
+  );
+
+  const dismissUpdateBanner = useCallback(() => {
+    if (updateState?.release) setDismissedUpdateVersion(updateState.release.version);
+  }, [updateState?.release]);
+
   const openExport = useCallback(() => {
     if (!media || !hasItems) return;
     player.pause();
@@ -697,11 +768,27 @@ function AppContent({
         }}
         onToggleTheme={toggleTheme}
         onOpenGuide={() => setGuideOpen(true)}
+        onCheckUpdates={() => {
+          void checkUpdates();
+        }}
+        updateAvailable={Boolean(updateState?.release)}
+        updateChecking={updateChecking}
+        updateBusy={updateBusy}
         canUndo={history.canUndo}
         canRedo={history.canRedo}
         onUndo={history.undo}
         onRedo={history.redo}
       />
+
+      {updateBannerState ? (
+        <UpdateBanner
+          state={updateBannerState}
+          onDownload={startUpdateDownload}
+          onCancel={cancelUpdateDownload}
+          onDismiss={dismissUpdateBanner}
+          onShowInFolder={showUpdateInFolder}
+        />
+      ) : null}
 
       {media ? (
         <main className="workspace" data-testid="workspace">

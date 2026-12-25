@@ -16,7 +16,8 @@
       "switchToDark": "Switch to dark theme",
       "undo": "Undo",
       "redo": "Redo",
-      "guide": "User guide"
+      "guide": "User guide",
+      "checkUpdates": "Check for updates"
     },
     "common": {
       "cancel": "Cancel",
@@ -233,7 +234,14 @@
       "mediaNotOpen": "No media is currently open.",
       "writeFailed": "The output folder could not be written to.",
       "chooseFolderFailed": "The output folder picker could not be opened.",
-      "cancelExportFailed": "The export could not be canceled."
+      "cancelExportFailed": "The export could not be canceled.",
+      "updateCheckFailed": "Could not check for updates. Check your internet connection and try again.",
+      "updateReleaseInvalid": "The update information could not be read. Try again later.",
+      "updateNoAsset": "This release does not include a Linux x64 AppImage.",
+      "updateDownloadFailed": "The update could not be downloaded. Check your connection and try again.",
+      "updateChecksumFailed": "The downloaded update did not pass verification. Try again.",
+      "updateBusy": "An update is already in progress.",
+      "updateUnavailable": "There is no update ready to download. Check again."
     },
     "guide": {
       "title": "User guide",
@@ -247,6 +255,7 @@
         "lists": "Clips and removals",
         "export": "Export and formats",
         "session": "Session and undo",
+        "updates": "Updates",
         "shortcuts": "Shortcuts",
         "troubleshooting": "Troubleshooting"
       },
@@ -326,6 +335,14 @@
         "history": "History resets when another file is opened and is not restored after a restart. Selection changes and loop mode are not in the history.",
         "settings": "Language, theme, and the Stop at selection end preference are saved and persist between launches."
       },
+      "updates": {
+        "heading": "Updates",
+        "intro": "Parebyte checks for a newer release when it starts and every six hours while it stays open. You can also check at any time with the refresh button in the top bar.",
+        "bullet1": "When a newer version exists, a banner shows the new version. Choose Download update to save the AppImage to your Downloads folder.",
+        "bullet2": "The download is checked against the SHA-256 file published with the release. A damaged or incomplete download is rejected.",
+        "bullet3": "When the download finishes, choose Show in folder, close Parebyte, and run the new AppImage. Parebyte does not replace itself while it is running.",
+        "bullet4": "If a check or download fails, Parebyte keeps working normally. Try again later. Update activity only contacts GitHub and never sends your media."
+      },
       "shortcuts": {
         "heading": "Keyboard shortcuts",
         "intro": "Most shortcuts are ignored while you are typing in a text field.",
@@ -372,6 +389,23 @@
         "a12": "Parebyte builds the waveform and keyframe index, and it prepares a temporary working copy for MKV and WebM. Large files can take longer to open."
       },
       "versionLine": "Parebyte {version}"
+    },
+    "updates": {
+      "regionLabel": "App update",
+      "availableTitle": "Update available",
+      "availableDetail": "Parebyte {version} is ready to download. You have {current}.",
+      "download": "Download update",
+      "downloadingTitle": "Downloading Parebyte {version}…",
+      "downloadingDetail": "The new AppImage is being saved to your Downloads folder.",
+      "verifyingTitle": "Verifying the download…",
+      "verifyingDetail": "Checking the file against the published SHA-256 checksum.",
+      "downloadedTitle": "Update downloaded",
+      "downloadedDetail": "Parebyte {version} is ready. Close Parebyte and run the new AppImage.",
+      "showInFolder": "Show in folder",
+      "retry": "Retry download",
+      "dismiss": "Dismiss update notice",
+      "upToDate": "You are using the latest version of Parebyte ({version}).",
+      "errorTitle": "Update download failed"
     }
   }
 }

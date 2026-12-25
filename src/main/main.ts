@@ -28,6 +28,7 @@ import { MediaService } from "./mediaService";
 import { registerMediaProtocol } from "./protocol";
 import { LastSessionStore } from "./lastSession";
 import { SettingsStore } from "./settings";
+import { DEFAULT_UPDATE_API_URL, UpdateService } from "./updateService";
 
 protocol.registerSchemesAsPrivileged([
   {
@@ -49,6 +50,9 @@ let settingsStore: SettingsStore;
 let lastSessionStore: LastSessionStore;
 let localeStore: LocaleStore;
 let mediaService: MediaService;
+let updateService: UpdateService | null = null;
+let updateInitialTimer: NodeJS.Timeout | null = null;
+let updateInterval: NodeJS.Timeout | null = null;
 let activeWaveform: AbortController | null = null;
 let activeExport: { exportId: string; controller: AbortController } | null = null;
 let lastOpenDirectory: string | undefined;
@@ -90,6 +94,35 @@ function resolveRendererIndex(): string {
 
 function resolvePreload(): string {
   return path.join(__dirname, "..", "preload", "preload.js");
+}
+
+const UPDATE_CHECK_INITIAL_DELAY_MS = 1500;
+const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
+
+function resolveUpdateEndpoint(): string {
+  const override = process.env.PAREBYTE_UPDATE_API_URL?.trim();
+  return override || DEFAULT_UPDATE_API_URL;
+}
+
+function resolveUpdateDownloadDirectory(): string {
+  const override = process.env.PAREBYTE_UPDATE_DOWNLOAD_DIR?.trim();
+  return override || app.getPath("downloads");
+}
+
+function scheduleUpdateChecks(): void {
+  if (!updateService) return;
+  if (!app.isPackaged && !process.env.PAREBYTE_UPDATE_API_URL?.trim()) return;
+  updateInitialTimer = setTimeout(() => {
+    updateInitialTimer = null;
+    void updateService?.checkForUpdates().catch((error) => {
+      console.error("Parebyte update check failed:", error);
+    });
+  }, UPDATE_CHECK_INITIAL_DELAY_MS);
+  updateInterval = setInterval(() => {
+    void updateService?.checkForUpdates().catch((error) => {
+      console.error("Parebyte update check failed:", error);
+    });
+  }, UPDATE_CHECK_INTERVAL_MS);
 }
 
 function getWindow(): BrowserWindow | null {
@@ -306,6 +339,23 @@ function registerIpcHandlers(): void {
     }
     shell.showItemInFolder(filePath);
   });
+
+  handleIpc(IPC.updateGetState, () => {
+    if (!updateService) throw new AppError("invalidRequest");
+    return updateService.getState();
+  });
+  handleIpc(IPC.updateCheck, async () => {
+    if (!updateService) throw new AppError("invalidRequest");
+    return updateService.checkForUpdates();
+  });
+  handleIpc(IPC.updateDownloadStart, () => {
+    if (!updateService) throw new AppError("invalidRequest");
+    updateService.startDownload();
+  });
+  handleIpc(IPC.updateDownloadCancel, () => {
+    if (!updateService) return false;
+    return updateService.cancelDownload();
+  });
 }
 
 async function createWindow(): Promise<void> {
@@ -379,10 +429,18 @@ async function bootstrap(): Promise<void> {
     previewCacheDir: path.join(app.getPath("userData"), "preview-cache"),
     onPreviewProgress: (event) => sendToWindow(IPC.previewProgress, event),
   });
+  updateService = new UpdateService({
+    currentVersion: app.getVersion(),
+    endpoint: resolveUpdateEndpoint(),
+    downloadDir: resolveUpdateDownloadDirectory(),
+    userAgent: `Parebyte/${app.getVersion()}`,
+    onState: (state) => sendToWindow(IPC.updateState, state),
+  });
 
   registerMediaProtocol(mediaService);
   registerIpcHandlers();
   await createWindow();
+  scheduleUpdateChecks();
 }
 
 app.whenReady().then(async () => {
@@ -414,4 +472,7 @@ app.on("window-all-closed", () => {
 app.on("before-quit", () => {
   if (activeExport) activeExport.controller.abort();
   if (activeWaveform) activeWaveform.abort();
+  if (updateInitialTimer) clearTimeout(updateInitialTimer);
+  if (updateInterval) clearInterval(updateInterval);
+  updateService?.dispose();
 });

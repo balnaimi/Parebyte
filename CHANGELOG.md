@@ -2,6 +2,15 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.1.0] - 2026-12-25
+
+### Added
+
+- In-app update checks. Parebyte checks GitHub Releases shortly after launch and every six hours while it stays open; a manual check is available from the refresh button in the top bar.
+- An update banner that shows the new version and lets the user download the latest Linux x64 AppImage directly into their Downloads folder, with progress, cancellation, retry, and a Show in folder action.
+- SHA-256 verification of the downloaded AppImage against the checksum published on the release. Updates are not installed automatically; Parebyte explains that the user should close it and run the new AppImage.
+- A new Updates section in the bilingual user guide, plus update-check, download, and error messages in English and Arabic.
+
 ## [2.0.1] - 2026-12-25
 
 ### Fixed

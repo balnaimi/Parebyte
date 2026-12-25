@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Check, ChevronDown, Globe, Moon, Redo2, Sun, Undo2 } from "lucide-react";
+import { BookOpen, Check, ChevronDown, Globe, Moon, Redo2, RefreshCw, Sun, Undo2 } from "lucide-react";
 import type { LocaleMeta, ThemeName } from "../../shared/types";
 import { useI18n } from "../i18n";
 import { BrandMark } from "./BrandMark";
@@ -10,6 +10,10 @@ interface HeaderProps {
   onSelectLocale: (code: string) => void;
   onToggleTheme: () => void;
   onOpenGuide: () => void;
+  onCheckUpdates: () => void;
+  updateAvailable: boolean;
+  updateChecking: boolean;
+  updateBusy: boolean;
   canUndo: boolean;
   canRedo: boolean;
   onUndo: () => void;
@@ -22,6 +26,10 @@ export function Header({
   onSelectLocale,
   onToggleTheme,
   onOpenGuide,
+  onCheckUpdates,
+  updateAvailable,
+  updateChecking,
+  updateBusy,
   canUndo,
   canRedo,
   onUndo,
@@ -135,6 +143,18 @@ export function Header({
           data-testid="theme-toggle"
         >
           {theme === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}
+        </button>
+        <button
+          type="button"
+          className="header-button icon-only update-button"
+          onClick={onCheckUpdates}
+          disabled={updateBusy}
+          aria-label={t("header.checkUpdates")}
+          title={t("header.checkUpdates")}
+          data-testid="update-button"
+        >
+          <RefreshCw size={17} className={updateChecking ? "spin" : undefined} aria-hidden="true" />
+          {updateAvailable ? <span className="update-dot" aria-hidden="true" /> : null}
         </button>
         <button
           type="button"

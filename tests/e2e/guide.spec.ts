@@ -14,6 +14,7 @@ test("opens the user guide from the empty screen, navigates all sections, and re
       "lists",
       "export",
       "session",
+      "updates",
       "shortcuts",
       "troubleshooting",
     ] as const;
@@ -24,6 +25,7 @@ test("opens the user guide from the empty screen, navigates all sections, and re
       lists: String(guide.lists.heading),
       export: String(guide.export.heading),
       session: String(guide.session.heading),
+      updates: String(guide.updates.heading),
       shortcuts: String(guide.shortcuts.heading),
       troubleshooting: String(guide.troubleshooting.heading),
     };

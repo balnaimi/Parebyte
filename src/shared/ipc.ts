@@ -18,6 +18,11 @@ export const IPC = {
   exportProgress: "export:progress",
   exportShowInFolder: "export:show-in-folder",
   previewProgress: "preview:progress",
+  updateGetState: "updates:get-state",
+  updateCheck: "updates:check",
+  updateDownloadStart: "updates:download-start",
+  updateDownloadCancel: "updates:download-cancel",
+  updateState: "updates:state",
 } as const;
 
 export interface IpcOk<T> {

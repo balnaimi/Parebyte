@@ -4,6 +4,7 @@ import { IPC, IPC_ERROR_PREFIX, type IpcResult } from "../shared/ipc";
 import type {
   ExportProgressEvent,
   PreviewProgressEvent,
+  UpdateState,
 } from "../shared/types";
 
 async function invokeResult<T>(channel: string, ...args: unknown[]): Promise<T> {
@@ -35,6 +36,10 @@ const api: ParebyteApi = {
   startExport: (request, exportId) => invokeResult(IPC.exportStart, request, exportId),
   cancelExport: (exportId) => invokeResult(IPC.exportCancel, exportId),
   showInFolder: (filePath) => invokeResult(IPC.exportShowInFolder, filePath),
+  getUpdateState: () => invokeResult(IPC.updateGetState),
+  checkForUpdates: () => invokeResult(IPC.updateCheck),
+  startUpdateDownload: () => invokeResult(IPC.updateDownloadStart),
+  cancelUpdateDownload: () => invokeResult(IPC.updateDownloadCancel),
   getPathForFile: (file) => webUtils.getPathForFile(file),
   onExportProgress: (listener) => {
     const handler = (_event: Electron.IpcRendererEvent, payload: ExportProgressEvent) =>
@@ -47,6 +52,11 @@ const api: ParebyteApi = {
       listener(payload);
     ipcRenderer.on(IPC.previewProgress, handler);
     return () => ipcRenderer.removeListener(IPC.previewProgress, handler);
+  },
+  onUpdateState: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, payload: UpdateState) => listener(payload);
+    ipcRenderer.on(IPC.updateState, handler);
+    return () => ipcRenderer.removeListener(IPC.updateState, handler);
   },
 };
 

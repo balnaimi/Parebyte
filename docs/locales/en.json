@@ -4,7 +4,7 @@
     "name": "English",
     "direction": "ltr",
     "title": "Parebyte - Lossless audio and video cutter",
-    "description": "Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, precise preview controls, undo/redo, automatic session restore, named clips, cut-out export, and a built-in English/Arabic user guide on Linux."
+    "description": "Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, precise preview controls, undo/redo, automatic session restore, named clips, cut-out export, a built-in English/Arabic user guide, and in-app update checks on Linux."
   },
   "messages": {
     "a11y": {
@@ -29,7 +29,7 @@
       "lead": "Parebyte trims, extracts, and joins audio and video with stream copy for common formats. Preview every frame, see the waveform, and export exactly the parts you need.",
       "download": "Download AppImage",
       "source": "View source",
-      "meta": "Linux x64 · Version 2.0.1 · 166 MB",
+      "meta": "Linux x64 · Version 2.1.0 · 166 MB",
       "screenshotAlt": "Parebyte workspace with a video preview, waveform timeline, and named clips"
     },
     "facts": {
@@ -119,12 +119,12 @@
     "download": {
       "eyebrow": "Download",
       "title": "Ready to cut?",
-      "lead": "Get Parebyte for Linux x64. The AppImage bundles Electron, FFmpeg, FFprobe, and both languages.",
+      "lead": "Get Parebyte for Linux x64. The AppImage bundles Electron, FFmpeg, FFprobe, both languages, and the in-app guide. Future updates can be checked and downloaded from inside the app.",
       "button": "Download AppImage",
       "notes": "Release notes",
       "checksum": "SHA-256 checksum",
       "fallbackLabel": "No FUSE? Run:",
-      "meta": "Version 2.0.1 · Linux x64 · 166 MB",
+      "meta": "Version 2.1.0 · Linux x64 · 166 MB",
       "license": "GPL-3.0-or-later licensed. FFmpeg is bundled under GPL-3.0-or-later."
     },
     "footer": {
