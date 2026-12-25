@@ -1,0 +1,51 @@
+appId: com.parebyte.app
+productName: Parebyte
+copyright: Copyright © 2026 balnaimi
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/renderer/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: resources/locales
+    to: locales
+  - from: resources/licenses
+    to: licenses
+  - from: build/icon.png
+    to: icon.png
+  - from: LICENSE
+    to: licenses/Parebyte-LICENSE.txt
+  - from: node_modules/ffmpeg-static/ffmpeg
+    to: bin/ffmpeg
+  - from: vendor/bin/ffprobe
+    to: bin/ffprobe
+asar: true
+afterPack: scripts/after-pack.cjs
+npmRebuild: false
+electronLanguages:
+  - en-US
+compression: maximum
+toolsets:
+  appimage: "1.0.3"
+appImage:
+  compression: zstd
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  icon: build/icons
+  syncDesktopName: true
+  category: AudioVideo
+  executableName: parebyte
+  synopsis: Lossless audio and video cutter
+  description: Cut, extract, or remove sections of audio and video without re-encoding. Includes a waveform timeline, video preview, named clip export, cut-out export, and English/Arabic interface.
+  artifactName: Parebyte-${version}-${arch}.${ext}
+  desktop:
+    entry:
+      Name: Parebyte
+      Comment: Lossless audio and video cutter
+      Categories: AudioVideo;Audio;Video;Utility;
+      Keywords: audio;video;cut;trim;lossless;waveform;

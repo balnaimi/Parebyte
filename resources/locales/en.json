@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "direction": "ltr"
+  },
+  "messages": {
+    "app": {
+      "name": "Parebyte",
+      "tagline": "Lossless audio & video cutter",
+      "windowTitle": "Parebyte - Lossless media cutter"
+    },
+    "header": {
+      "chooseLanguage": "Choose language",
+      "help": "Help and shortcuts",
+      "switchToLight": "Switch to light theme",
+      "switchToDark": "Switch to dark theme"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "dismiss": "Dismiss",
+      "done": "Done"
+    },
+    "dialog": {
+      "openMediaTitle": "Open audio or video",
+      "mediaFiles": "Supported media files",
+      "chooseOutputFolder": "Choose output folder"
+    },
+    "confirm": {
+      "replaceTitle": "Replace current media?",
+      "replaceMessage": "The clips and removed sections for the current file will be discarded.",
+      "replaceAction": "Replace media"
+    },
+    "loading": {
+      "media": "Opening media…",
+      "mediaDetail": "Scanning streams and locating keyframes."
+    },
+    "drop": {
+      "title": "Drop to open",
+      "detail": "Audio or video. Current edits will be replaced."
+    },
+    "empty": {
+      "eyebrow": "LOSSLESS MEDIA TOOL",
+      "title": "Cut audio and video. Keep every bit.",
+      "description": "Trim, extract, or remove sections without quality loss. See the waveform, preview the video, and export with clear names.",
+      "open": "Open media",
+      "dropHint": "or drop an audio or video file anywhere",
+      "formatsLabel": "Works with",
+      "formats": "MP4 · MOV · MKV · WebM · AVI · MP3 · M4A · WAV · FLAC · OGG",
+      "feature1": {
+        "title": "Lossless copy",
+        "text": "Media stays in its original format without quality loss."
+      },
+      "feature2": {
+        "title": "Visual editing",
+        "text": "Waveform timeline, keyframe markers, and video preview."
+      },
+      "feature3": {
+        "title": "Two cuts, one flow",
+        "text": "Save named clips or remove ranges and join the rest."
+      }
+    },
+    "preview": {
+      "open": "Open",
+      "openAria": "Open another media file",
+      "videoPlayer": "Video preview",
+      "audioLabel": "Audio preview",
+      "loading": "Preparing preview…",
+      "loadingDetail": "Large files can take a moment.",
+      "failedTitle": "Preview unavailable",
+      "failedBody": "The preview could not be prepared. You can still edit using the waveform and time fields.",
+      "retry": "Retry preview",
+      "proxyBadge": "Preview copy",
+      "proxyBadgeTitle": "A compressed preview is shown. Export uses the original file."
+    },
+    "transport": {
+      "play": "Play",
+      "pause": "Pause",
+      "back5": "Back 5 seconds",
+      "forward5": "Forward 5 seconds",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "volume": "Volume",
+      "speed": "Playback speed",
+      "timeLabel": "Playback time"
+    },
+    "selection": {
+      "title": "Selection",
+      "in": "In",
+      "out": "Out",
+      "setIn": "Set In",
+      "setOut": "Set Out",
+      "clear": "Clear selection",
+      "nameLabel": "Clip name",
+      "namePlaceholder": "e.g. Intro",
+      "saveClip": "Save as clip",
+      "markRemoval": "Mark for removal",
+      "timePlaceholder": "--:--.---",
+      "invalidTime": "Enter a time like 00:12.500.",
+      "hintEmpty": "Drag on the timeline or use Set In and Set Out.",
+      "hintOnePoint": "Set the other point to finish the range.",
+      "hintInvalid": "Out must be after In.",
+      "hintAudioLossless": "Audio exports stay in their original format without quality loss.",
+      "hintVideoLossless": "Video cuts align to keyframes; nothing is re-encoded.",
+      "durationTitle": "Selected range length"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "dragHint": "Drag on the waveform to select a range",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "zoomFit": "Fit timeline",
+      "loadingWaveform": "Building waveform…",
+      "noAudio": "No audio track",
+      "waveformUnavailable": "Waveform unavailable",
+      "legendClips": "Clips",
+      "legendRemovals": "Removed",
+      "legendSelection": "Selection",
+      "legendKeyframes": "Keyframes",
+      "clipChip": "Clip {index}",
+      "removeChip": "Cut {index}",
+      "rulerAria": "Timeline position",
+      "regionLabel": "Media timeline",
+      "selectionHandleIn": "Adjust in point",
+      "selectionHandleOut": "Adjust out point"
+    },
+    "tabs": {
+      "ariaLabel": "Clips and removed sections",
+      "clips": "Clips",
+      "removals": "Removed sections"
+    },
+    "clips": {
+      "emptyTitle": "No clips yet",
+      "emptyHint": "Select a range, give it a name, and save it as a clip.",
+      "itemTitle": "Clip {index}",
+      "namePlaceholder": "Clip name",
+      "renameAria": "Rename clip {index}",
+      "previewAria": "Preview clip {name}",
+      "deleteAria": "Delete clip {name}"
+    },
+    "removals": {
+      "emptyTitle": "No removed sections yet",
+      "emptyHint": "Select a range and mark it for removal. The rest is joined into one file.",
+      "itemTitle": "Removed section {index}",
+      "previewAria": "Preview removed section {index}",
+      "deleteAria": "Delete removed section {index}"
+    },
+    "footer": {
+      "empty": "Nothing to export yet",
+      "ready": "Ready to export",
+      "exportButton": "Export"
+    },
+    "toast": {
+      "rangeTooShort": "That range is too short.",
+      "removalCoversAll": "This would remove the entire file. Keep at least one section."
+    },
+    "export": {
+      "title": "Export lossless files",
+      "subtitle": "Choose names and a folder. Files are created only after you start the export.",
+      "filesHeading": "Files to create",
+      "clipKind": "Clip",
+      "cutoutKind": "Cut-out",
+      "outputFolder": "Output folder",
+      "changeFolder": "Change",
+      "cutoutName": "Cut-out file name",
+      "overwrite": "Overwrite existing files",
+      "overwriteHint": "When off, conflicting names get a number suffix.",
+      "renamedBadge": "Renamed",
+      "renamedTitle": "Renamed to avoid an existing file.",
+      "flacBadge": "Lossless FLAC",
+      "loadingPlan": "Checking file names…",
+      "planErrorTitle": "Could not prepare these files",
+      "videoLosslessInfo": "No re-encoding: media streams are copied as-is. Clip starts snap back to the previous keyframe, and removals extend to the next keyframe.",
+      "audioLosslessInfo": "Audio stays in its original format with no quality loss.",
+      "flacInfo": "FLAC is re-encoded losslessly so its duration metadata stays accurate.",
+      "start": "Export",
+      "exporting": "Exporting…",
+      "exportingSubtitle": "Keep this window open until the export finishes.",
+      "cancelExport": "Cancel export",
+      "canceling": "Canceling…",
+      "overallProgress": "Export progress",
+      "jobPending": "Waiting",
+      "jobDone": "Done",
+      "completeTitle": "Export complete",
+      "completeBody": "Your files are ready.",
+      "completedFiles": "Completed files",
+      "failedTitle": "Export failed",
+      "canceledTitle": "Export canceled",
+      "canceledBody": "No more files were written.",
+      "canceledPartial": "The export was canceled. Files that had already finished were kept.",
+      "technicalDetails": "Technical details",
+      "showInFolder": "Show in folder",
+      "noFiles": "No files were created."
+    },
+    "help": {
+      "title": "Help and shortcuts",
+      "quickStartTitle": "Quick start",
+      "step1": "Open an audio or video file with Open media or drag and drop.",
+      "step2": "Drag across the waveform to select a range, or set In and Out with the buttons or the I and O keys.",
+      "step3": "Name the range and choose Save as clip. Use Mark for removal to cut sections from a joined copy.",
+      "step4": "Open Export, review the names, and export. Everything runs locally; nothing is uploaded.",
+      "shortcutsTitle": "Keyboard shortcuts",
+      "shortcutOpen": "Open media",
+      "shortcutPlay": "Play or pause",
+      "shortcutIn": "Set in point at the playhead",
+      "shortcutOut": "Set out point at the playhead",
+      "shortcutSeek": "Seek one second",
+      "shortcutSeekFast": "Seek five seconds",
+      "shortcutZoom": "Zoom the timeline",
+      "shortcutHelp": "Open this help",
+      "shortcutClose": "Close a dialog",
+      "scroll": "Scroll",
+      "losslessTitle": "How lossless cutting works",
+      "losslessIntro": "Parebyte copies the original media streams instead of rendering new video or audio.",
+      "losslessBullet1": "Video clips must start at a keyframe. Clip starts snap to the closest earlier keyframe; removed sections extend to the next keyframe.",
+      "losslessBullet2": "Audio-only exports stay in their original format. Non-FLAC audio is copied frame by frame.",
+      "losslessBullet3": "Joining several fragments in a cut-out can shift audio and video slightly at each join. Small boundary frames can remain. For more precise timing, export separate clips.",
+      "losslessBullet4": "FLAC files are re-encoded losslessly because stream-copied FLAC can carry incorrect duration metadata.",
+      "losslessBullet5": "Only the primary video and audio streams are copied. Subtitles, extra audio tracks, and cover art are not included.",
+      "losslessBullet6": "MKV and WebM are remuxed internally to a temporary working copy first. Final files stay in the original container.",
+      "formatsTitle": "Supported formats",
+      "formatsVideo": "Video: MP4, M4V, MOV, MKV, WebM, AVI",
+      "formatsAudio": "Audio: MP3, M4A, M4B, AAC, WAV, FLAC, OGG, OGA, Opus, AIFF",
+      "creditsTitle": "Credits",
+      "creditsBody": "Built with Electron, React, FFmpeg, Lucide icons, Inter and Noto Sans Arabic. Editing ideas are inspired by open-source lossless cutters such as LosslessCut.",
+      "versionLine": "Parebyte {version}"
+    },
+    "errors": {
+      "unknown": "Something unexpected went wrong.",
+      "canceled": "The operation was canceled.",
+      "busy": "An export is already running.",
+      "openFailed": "This file could not be opened.",
+      "unsupportedFormat": "This file type is not supported.",
+      "notAFile": "The selected item is not a file.",
+      "fileNotFound": "The file could not be found.",
+      "probeFailed": "This file could not be read. It may be damaged or use an unsupported format.",
+      "noMediaStreams": "No audio or video stream was found in this file.",
+      "noDuration": "The duration of this file could not be determined.",
+      "keyframesFailed": "Video keyframes could not be found, so this file cannot be cut safely.",
+      "waveformFailed": "The waveform could not be built.",
+      "previewFailed": "The preview could not be prepared.",
+      "exportFailed": "The export failed. Check the technical details.",
+      "exportEmpty": "Add at least one clip or mark a section for removal.",
+      "exportFolder": "The output folder is missing or not writable.",
+      "invalidRequest": "The export request is not valid.",
+      "noRemainingContent": "This would remove all of the file. Keep at least one section.",
+      "ffmpegFailed": "FFmpeg could not complete the operation.",
+      "ffmpegMissing": "The bundled FFmpeg tool is missing.",
+      "ffprobeMissing": "The bundled FFprobe tool is missing.",
+      "binaryMissing": "A required media tool is missing.",
+      "outputTooLarge": "The media tool returned more data than expected.",
+      "mediaNotOpen": "No media is currently open.",
+      "writeFailed": "The output folder could not be written to.",
+      "chooseFolderFailed": "The output folder picker could not be opened.",
+      "cancelExportFailed": "The export could not be canceled."
+    }
+  }
+}

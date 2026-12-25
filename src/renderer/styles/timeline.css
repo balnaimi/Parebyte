@@ -1,0 +1,330 @@
+.timeline-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 13px 9px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--panel);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.timeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 28px;
+}
+
+.timeline-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  min-width: 0;
+}
+
+.timeline-hint {
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.timeline-tools {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+}
+
+.timeline-viewport {
+  position: relative;
+  min-width: 0;
+  border-radius: 12px;
+}
+
+.timeline-scroll {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--timeline-bg);
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+
+.timeline-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.timeline-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--scroll-thumb);
+}
+
+.timeline-content {
+  position: relative;
+  height: 152px;
+  min-width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.timeline-canvas {
+  position: sticky;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.range-block {
+  position: absolute;
+  top: 35px;
+  bottom: 8px;
+  z-index: 1;
+  min-width: 2px;
+  border: 1px solid;
+  border-radius: 8px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.range-keep {
+  border-color: var(--keep-border);
+  background: var(--keep-soft);
+}
+
+.range-remove {
+  border-color: var(--remove-border);
+  background: var(--remove-soft);
+}
+
+.range-chip {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  display: inline-flex;
+  align-items: center;
+  max-width: calc(100% - 10px);
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: rgba(3, 12, 18, 0.68);
+  color: #e7f3f8;
+  font-size: 9.5px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+}
+
+.range-chip > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.range-keep .range-chip {
+  color: #b9f7de;
+}
+
+.range-remove .range-chip {
+  color: #ffd1d9;
+}
+
+.selection-overlay {
+  position: absolute;
+  top: 32px;
+  bottom: 6px;
+  z-index: 2;
+  border: 1.5px solid var(--select);
+  border-radius: 8px;
+  background: var(--select-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--select) 22%, transparent);
+  pointer-events: none;
+}
+
+.selection-handle {
+  position: absolute;
+  top: 23px;
+  bottom: 2px;
+  z-index: 4;
+  width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.selection-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--select);
+  box-shadow: 0 0 0 1px rgba(2, 8, 14, 0.28);
+}
+
+.selection-handle span {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--panel);
+  background: var(--select);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.selection-handle:hover span {
+  transform: scale(1.06);
+}
+
+.timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 1.5px;
+  transform: translateX(-0.75px);
+  background: var(--playhead);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--playhead) 32%, transparent);
+  pointer-events: none;
+}
+
+.timeline-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 8px solid var(--playhead);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.ruler-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  z-index: 6;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+  border-radius: 11px 11px 0 0;
+}
+
+.ruler-hit:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+.timeline-status {
+  position: absolute;
+  left: 50%;
+  top: 90px;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 28px);
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.timeline-status-loading {
+  color: var(--text-soft);
+}
+
+.timeline-status-warning {
+  color: var(--warning);
+}
+
+.timeline-status-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+  padding: 0 2px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.legend-swatch.keep {
+  border-color: var(--keep-border);
+  background: var(--keep-soft);
+}
+
+.legend-swatch.remove {
+  border-color: var(--remove-border);
+  background: var(--remove-soft);
+}
+
+.legend-swatch.selection {
+  border-color: var(--select);
+  background: var(--select-soft);
+}
+
+.legend-keyframe {
+  display: inline-block;
+  width: 2px;
+  height: 11px;
+  border-radius: 1px;
+  background: var(--timeline-keyframe);
+}
+
+@media (max-height: 760px) {
+  .timeline-card {
+    padding-top: 8px;
+  }
+}

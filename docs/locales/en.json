@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English",
+    "direction": "ltr",
+    "title": "Parebyte - Lossless audio and video cutter",
+    "description": "Cut audio and video without re-encoding. Parebyte gives you a waveform timeline, video preview, named clips, cut-out export, and an English/Arabic interface on Linux."
+  },
+  "messages": {
+    "a11y": {
+      "skip": "Skip to content"
+    },
+    "nav": {
+      "home": "Parebyte home",
+      "primary": "Primary navigation",
+      "features": "Features",
+      "workflow": "How it works",
+      "formats": "Formats",
+      "download": "Download",
+      "github": "GitHub repository"
+    },
+    "language": {
+      "switch": "Switch to Arabic"
+    },
+    "hero": {
+      "eyebrow": "Lossless media tool",
+      "titleLine1": "Cut audio and video.",
+      "titleLine2": "Keep every bit.",
+      "lead": "Parebyte trims, extracts, and joins audio and video with stream copy for common formats. Preview every frame, see the waveform, and export exactly the parts you need.",
+      "download": "Download AppImage",
+      "source": "View source",
+      "meta": "Linux x64 · Version 1.0.0 · 166 MB",
+      "screenshotAlt": "Parebyte workspace with a video preview, waveform timeline, and named clips"
+    },
+    "facts": {
+      "stream": {
+        "label": "Stream copy",
+        "detail": "No quality loss for common exports."
+      },
+      "local": {
+        "label": "100% local",
+        "detail": "Your media never leaves the machine."
+      },
+      "languages": {
+        "label": "English and Arabic",
+        "detail": "Switch languages at runtime, with full RTL support."
+      },
+      "linux": {
+        "label": "Linux x64",
+        "detail": "One AppImage. Nothing to install."
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything between the recording and the final cut.",
+      "lead": "Built for long recordings with multiple takes. Keep the interface simple and the output exact.",
+      "lossless": {
+        "title": "Lossless by default",
+        "body": "Video and most audio formats are copied without re-encoding. FLAC is re-encoded losslessly so its duration stays accurate."
+      },
+      "timeline": {
+        "title": "Keyframe-aware timeline",
+        "body": "See the waveform, zoom in, and drag ranges. Video clip starts snap to the previous keyframe."
+      },
+      "preview": {
+        "title": "Video preview",
+        "body": "Scrub and play the source, with a generated preview copy when Chromium cannot decode the original directly."
+      },
+      "clips": {
+        "title": "Named clips",
+        "body": "Save several clips from one recording, each with its own name and range."
+      },
+      "cutout": {
+        "title": "Cut-out export",
+        "body": "Mark the sections you do not need and join the rest into one file."
+      },
+      "languages": {
+        "title": "English and Arabic",
+        "body": "Switch languages at runtime. Each locale follows its own reading direction."
+      }
+    },
+    "preview": {
+      "eyebrow": "Review before export",
+      "title": "See every output file before it is created.",
+      "lead": "Choose a folder, review the file list, resolve conflicts, and start the export when everything looks right.",
+      "alt": "Parebyte export dialog listing three named clips and a cut-out file",
+      "folder": "Output folder and file names",
+      "conflicts": "Overwrite protection with numbered suffixes",
+      "progress": "Progress and cancellation"
+    },
+    "workflow": {
+      "eyebrow": "How it works",
+      "title": "Three steps from a long recording to finished clips.",
+      "lead": "No project setup. Open a file, select ranges, and export.",
+      "open": {
+        "number": "01",
+        "title": "Open",
+        "body": "Pick an audio or video file, or drop it onto the window."
+      },
+      "select": {
+        "number": "02",
+        "title": "Select",
+        "body": "Drag on the timeline, use In and Out points, and name the clip or removal."
+      },
+      "export": {
+        "number": "03",
+        "title": "Export",
+        "body": "Review the plan, pick a folder, and let FFmpeg copy the streams."
+      }
+    },
+    "formats": {
+      "eyebrow": "Formats",
+      "title": "Works with what you already record.",
+      "lead": "Only the primary video and audio streams are copied. Subtitles, chapters, extra audio tracks, and cover art are left out.",
+      "video": "Video",
+      "audio": "Audio",
+      "note": "FLAC exports are re-encoded losslessly. MKV and WebM are remuxed internally for reliable cuts."
+    },
+    "download": {
+      "eyebrow": "Download",
+      "title": "Ready to cut?",
+      "lead": "Get Parebyte for Linux x64. The AppImage bundles Electron, FFmpeg, FFprobe, and both languages.",
+      "button": "Download AppImage",
+      "notes": "Release notes",
+      "checksum": "SHA-256 checksum",
+      "fallbackLabel": "No FUSE? Run:",
+      "meta": "Version 1.0.0 · Linux x64 · 166 MB",
+      "license": "MIT licensed. FFmpeg is bundled under GPL-3.0."
+    },
+    "footer": {
+      "tagline": "A fast, local lossless media tool for Linux.",
+      "product": "Product",
+      "project": "Project",
+      "contact": "Contact",
+      "releases": "Releases",
+      "documentation": "Documentation",
+      "issues": "Issues",
+      "license": "License",
+      "copyright": "© 2026 Parebyte. Built with Electron and FFmpeg."
+    }
+  }
+}
