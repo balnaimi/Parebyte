@@ -259,7 +259,7 @@
         "step4": "Use Save as clip to keep the range, or Mark for removal to cut it out. Give clips clear names so the exported files are easy to find.",
         "step5": "Open Export, review the file list and output folder, then start. Parebyte verifies the exported files.",
         "tip": "You can reopen this guide at any time with F1 or the book button in the top bar.",
-        "credits": "Parebyte is open source under the MIT license. It is built with Electron, React, FFmpeg, Lucide, Inter, and Noto Sans Arabic. Editing ideas are inspired by open-source lossless cutters such as LosslessCut."
+        "credits": "Parebyte is free software licensed under the GNU General Public License, version 3 or later (GPL-3.0-or-later). It is built with Electron, React, FFmpeg, Lucide, Inter, and Noto Sans Arabic. Editing ideas are inspired by open-source lossless cutters such as LosslessCut."
       },
       "workspace": {
         "heading": "Find your way around",

@@ -15,7 +15,8 @@ license texts are included in this folder unless noted otherwise.
 - **Noto Sans Arabic** - SIL Open Font License 1.1. See
   `NotoSansArabic-OFL.txt`.
 
-The Parebyte application code is licensed under the MIT License. See the
+The Parebyte application code and website are licensed under the GNU
+General Public License, version 3 or later (`GPL-3.0-or-later`). See the
 project's `LICENSE` file.
 
 LosslessCut is an open-source project that inspired several interaction ideas

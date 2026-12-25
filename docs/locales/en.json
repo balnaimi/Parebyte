@@ -29,7 +29,7 @@
       "lead": "Parebyte trims, extracts, and joins audio and video with stream copy for common formats. Preview every frame, see the waveform, and export exactly the parts you need.",
       "download": "Download AppImage",
       "source": "View source",
-      "meta": "Linux x64 · Version 1.3.0 · 166 MB",
+      "meta": "Linux x64 · Version 2.0.0 · 166 MB",
       "screenshotAlt": "Parebyte workspace with a video preview, waveform timeline, and named clips"
     },
     "facts": {
@@ -124,8 +124,8 @@
       "notes": "Release notes",
       "checksum": "SHA-256 checksum",
       "fallbackLabel": "No FUSE? Run:",
-      "meta": "Version 1.3.0 · Linux x64 · 166 MB",
-      "license": "MIT licensed. FFmpeg is bundled under GPL-3.0."
+      "meta": "Version 2.0.0 · Linux x64 · 166 MB",
+      "license": "GPL-3.0-or-later licensed. FFmpeg is bundled under GPL-3.0-or-later."
     },
     "footer": {
       "tagline": "A fast, local lossless media tool for Linux.",

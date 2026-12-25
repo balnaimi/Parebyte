@@ -2,6 +2,12 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.0.0] - 2026-12-25
+
+### Changed
+
+- Relicensed the Parebyte application and website from MIT to **GPL-3.0-or-later**. Releases up to 1.3.0 remain available under MIT; 2.0.0 and later are licensed under the GNU General Public License, version 3 or later. Third-party components keep their own licenses.
+
 ## [1.3.0] - 2026-12-25
 
 ### Added

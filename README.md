@@ -2,7 +2,7 @@
 
 **A local, offline lossless audio and video cutter for Linux.**
 
-[Website](https://balnaimi.github.io/Parebyte/) · [Releases](https://github.com/balnaimi/Parebyte/releases) · [Repository](https://github.com/balnaimi/Parebyte) · [Contact](mailto:bghub@balnaimi.com)
+[Website](https://balnaimi.github.io/Parebyte/) · [Releases](https://github.com/balnaimi/Parebyte/releases) · [Repository](https://github.com/balnaimi/Parebyte) · [License](https://github.com/balnaimi/Parebyte/blob/main/LICENSE) · [Contact](mailto:bghub@balnaimi.com)
 
 Parebyte lets you preview a recording, pick exact ranges on a waveform timeline, save several named clips from one long file, or mark unwanted ranges and export a cut-out with those ranges removed. Media is copied instead of being rendered again, so the result keeps the original quality.
 
@@ -51,8 +51,8 @@ Download the latest release from [GitHub Releases](https://github.com/balnaimi/P
 For a local build, run `npm run dist` (see [Build the AppImage](#build-the-appimage)); the output is `release/Parebyte-<version>-x86_64.AppImage`.
 
 ```bash
-chmod +x Parebyte-1.3.0-x86_64.AppImage
-./Parebyte-1.3.0-x86_64.AppImage
+chmod +x Parebyte-2.0.0-x86_64.AppImage
+./Parebyte-2.0.0-x86_64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime with a zstd-compressed SquashFS, so
@@ -61,7 +61,7 @@ system's FUSE stack. If `/dev/fuse` is unavailable, for example inside a
 restricted container, use the runtime's extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-1.3.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-2.0.0-x86_64.AppImage
 ```
 
 That fallback is fast with the zstd-compressed image: on the development
@@ -128,7 +128,7 @@ npm run test:e2e        # Playwright Electron tests, needs a display
 
 On a headless machine, run the desktop tests with a virtual display, for example `xvfb-run -a npm run test:e2e`.
 
-The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
+The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, license metadata, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
 
 ### Build the AppImage
 
@@ -136,7 +136,7 @@ The unit suite covers time formatting/parsing, range math, naming, playback clas
 npm run dist
 ```
 
-The build writes `release/Parebyte-1.3.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
+The build writes `release/Parebyte-2.0.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
 
 ## Architecture
 
@@ -165,7 +165,7 @@ The renderer displays local media through a custom `parebyte://media/<token>` pr
 
 Parebyte follows [Semantic Versioning](https://semver.org/) with versions of the form `MAJOR.MINOR.PATCH`:
 
-- **MAJOR** for incompatible changes to exported files, saved settings, protocols, IPC, or other public behavior.
+- **MAJOR** for incompatible changes to exported files, saved settings, protocols, IPC, licensing terms, or other public behavior.
 - **MINOR** for new user-facing features, supported formats, languages, or other backward-compatible additions.
 - **PATCH** for fixes, performance and packaging changes, documentation, tests, and website updates.
 
@@ -182,7 +182,7 @@ The site is published from the `docs` folder on the `main` branch by GitHub Page
 
 Parebyte was inspired by ideas from [LosslessCut](https://github.com/mifi/lossless-cut), especially keyframe-aware cuts and a fast waveform timeline. No LosslessCut code is included.
 
-- Parebyte application code: MIT, see `LICENSE`.
+- Parebyte application code and website: GPL-3.0-or-later, see `LICENSE`.
 - FFmpeg and FFprobe: GPL-3.0-or-later, bundled as standalone executables.
 - Electron, React, Lucide, Inter, and Noto Sans Arabic: see `resources/licenses/THIRD_PARTY_NOTICES.md` and the license files next to it.
 
