@@ -16,12 +16,13 @@ describe("project license", () => {
     expect(lock.packages[""].license).toBe("GPL-3.0-or-later");
 
     const license = await fs.readFile(path.join(root, "LICENSE"), "utf8");
-    expect(license).toContain("SPDX-License-Identifier: GPL-3.0-or-later");
-    expect(license).toContain("either version 3 of the License, or");
-    expect(license).toContain("(at your option) any later version.");
-    expect(license).toContain("GNU GENERAL PUBLIC LICENSE");
+    expect(license.trimStart().startsWith("GNU GENERAL PUBLIC LICENSE")).toBe(true);
     expect(license).toContain("Version 3, 29 June 2007");
+    expect(license).toContain("How to Apply These Terms to Your New Programs");
     expect(license).not.toContain("Permission is hereby granted, free of charge");
+
+    const readme = await fs.readFile(path.join(root, "README.md"), "utf8");
+    expect(readme).toContain("GPL-3.0-or-later");
   });
 
   it("states the GPL in site, guide, and third-party notice text", async () => {

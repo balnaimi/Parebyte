@@ -2,6 +2,12 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.0.1] - 2026-12-25
+
+### Fixed
+
+- Replaced the prefixed license file with the unmodified GNU GPL version 3 text so license scanners and GitHub recognize the project as GPL-3.0. The `GPL-3.0-or-later` grant remains in package metadata, README, website, release notes, and the in-app guide.
+
 ## [2.0.0] - 2026-12-25
 
 ### Changed
