@@ -967,12 +967,6 @@ kbd {
   box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent);
 }
 
-@media (max-width: 700px) {
-  .shortcut-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-height: 760px) {
   .modal-header {
     padding: 16px 20px 13px;

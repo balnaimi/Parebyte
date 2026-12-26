@@ -261,7 +261,7 @@
       },
       "start": {
         "heading": "Your first cut in five steps",
-        "intro": "Parebyte cuts audio and video by copying the parts you keep. The original file is never changed, and all processing happens on this computer.",
+        "intro": "Parebyte is a desktop application for Linux x64. It cuts audio and video by copying the parts you keep. The original file is never changed, and all processing happens on this computer.",
         "step1": "Open a video or audio file with Open media, or drop it anywhere in the window.",
         "step2": "Select a range by dragging across the waveform, or set In and Out with the buttons or the I and O keys.",
         "step3": "Preview the range. Play from In begins at the selection start, and Stop at selection end pauses exactly at Out. You can also loop the range.",

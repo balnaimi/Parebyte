@@ -2,6 +2,13 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.1.2] - 2026-12-26
+
+### Changed
+
+- Removed the remaining narrow/mobile layout rules and the renderer viewport metadata. The interface now stays on its desktop layout down to the enforced 1120×720 minimum window size, and only the Linux x64 AppImage desktop target is built.
+- Made the desktop-only requirement explicit in the README, the in-app user guide, the download page, and the project metadata. Added a regression test that guards the desktop-only packaging, window limits, and stylesheet breakpoints.
+
 ## [2.1.1] - 2026-12-26
 
 ### Fixed

@@ -41,7 +41,7 @@ linux:
   category: AudioVideo
   executableName: parebyte
   synopsis: Lossless audio and video cutter
-  description: Cut, extract, or remove sections of audio and video without re-encoding. Includes a waveform timeline, video preview, named clip export, cut-out export, and English/Arabic interface.
+  description: Linux desktop app to cut, extract, or remove sections of audio and video without re-encoding. Includes a waveform timeline, video preview, named clip export, cut-out export, and English/Arabic interface.
   artifactName: Parebyte-${version}-${arch}.${ext}
   desktop:
     entry:

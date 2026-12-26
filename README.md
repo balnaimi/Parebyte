@@ -1,12 +1,14 @@
 # Parebyte
 
-**A local, offline lossless audio and video cutter for Linux.**
+**A local, offline lossless audio and video cutter for Linux desktop.**
 
 [Website](https://balnaimi.github.io/Parebyte/) · [Releases](https://github.com/balnaimi/Parebyte/releases) · [Repository](https://github.com/balnaimi/Parebyte) · [License](https://github.com/balnaimi/Parebyte/blob/main/LICENSE) · [Contact](mailto:bghub@balnaimi.com)
 
 Parebyte is free software licensed under the [GNU General Public License, version 3 or later](LICENSE).
 
 Parebyte lets you preview a recording, pick exact ranges on a waveform timeline, save several named clips from one long file, or mark unwanted ranges and export a cut-out with those ranges removed. Media is copied instead of being rendered again, so the result keeps the original quality.
+
+Parebyte is a desktop application only; there are no Android, iOS, or browser builds.
 
 The name is pronounced *pair-bite*: **pare** means to trim away the outer edge, and **byte** recalls the bit-exact copy the app makes.
 
@@ -55,8 +57,8 @@ Download the latest release from [GitHub Releases](https://github.com/balnaimi/P
 For a local build, run `npm run dist` (see [Build the AppImage](#build-the-appimage)); the output is `release/Parebyte-<version>-x86_64.AppImage`.
 
 ```bash
-chmod +x Parebyte-2.1.1-x86_64.AppImage
-./Parebyte-2.1.1-x86_64.AppImage
+chmod +x Parebyte-2.1.2-x86_64.AppImage
+./Parebyte-2.1.2-x86_64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime with a zstd-compressed SquashFS, so
@@ -65,7 +67,7 @@ system's FUSE stack. If `/dev/fuse` is unavailable, for example inside a
 restricted container, use the runtime's extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-2.1.1-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-2.1.2-x86_64.AppImage
 ```
 
 That fallback is fast with the zstd-compressed image: on the development
@@ -100,7 +102,7 @@ Only the primary video stream and the primary audio stream are copied. Subtitles
 
 ### Requirements
 
-- Linux x64
+- Linux desktop x64 (the Electron window cannot be narrower than 1120 px or shorter than 720 px)
 - Node.js 22 or newer and npm
 - An X11 or XWayland display for the Playwright desktop tests
 - `ffmpeg-static`, `ffprobe`, and the Electron runtime are resolved from the project
@@ -134,7 +136,7 @@ On a headless machine, run the desktop tests with a virtual display, for example
 
 The update tests point the app at a local mock Releases API; set `PAREBYTE_UPDATE_API_URL` and `PAREBYTE_UPDATE_DOWNLOAD_DIR` to reproduce that flow manually against another release feed and download directory.
 
-The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, license metadata, update version comparison, update checking and checksum verification, timeline zoom limits, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, update checking with a mock release server, verified AppImage download, manual update checks, deep timeline zoom on a 15-minute recording, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
+The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, license metadata, desktop-only packaging and layout guards, update version comparison, update checking and checksum verification, timeline zoom limits, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, update checking with a mock release server, verified AppImage download, manual update checks, deep timeline zoom on a 15-minute recording, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
 
 ### Build the AppImage
 
@@ -142,7 +144,7 @@ The unit suite covers time formatting/parsing, range math, naming, playback clas
 npm run dist
 ```
 
-The build writes `release/Parebyte-2.1.1-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
+The build writes `release/Parebyte-2.1.2-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
 
 ## Architecture
 
