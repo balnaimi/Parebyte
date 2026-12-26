@@ -15,6 +15,7 @@ export const fixtureFiles = {
   video: path.join(fixturesDir, "video.mp4"),
   videoMkv: path.join(fixturesDir, "video.mkv"),
   videoWebm: path.join(fixturesDir, "video.webm"),
+  longVideo: path.join(fixturesDir, "long-video.mp4"),
   audioWav: path.join(fixturesDir, "audio.wav"),
   audioFlac: path.join(fixturesDir, "audio.flac"),
 };

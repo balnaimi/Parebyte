@@ -105,6 +105,7 @@ export function GuideModal({ appInfo, onClose }: GuideModalProps) {
             <li>{t("guide.selection.loop")}</li>
             <li>{t("guide.selection.frameStep")}</li>
             <li>{t("guide.selection.snap")}</li>
+            <li>{t("guide.selection.zoom")}</li>
             <li>{t("guide.selection.shortcuts")}</li>
           </ul>
         </section>

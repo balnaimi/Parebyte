@@ -1,6 +1,6 @@
 {
   "name": "parebyte",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Lossless audio and video cutter with a waveform timeline, keyframe-aware cuts, and English/Arabic UI.",
   "private": true,
   "author": "balnaimi <bghub@balnaimi.com>",

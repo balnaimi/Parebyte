@@ -295,7 +295,8 @@
         "playFromIn": "Play from In jumps to the selection start and begins playback.",
         "frameStep": "For video, use the frame-step buttons or Alt+Left and Alt+Right to move one frame. The step uses the reported frame rate.",
         "snap": "The line under the time fields previews the actual clip start and removal end after keyframe alignment.",
-        "shortcuts": "Space plays or pauses, the arrow keys seek one second, Shift with the arrows seeks five seconds, and Ctrl/Cmd plus scroll zooms the timeline."
+        "zoom": "Use the minus, plus, and fit buttons above the timeline to change the zoom. Ctrl/Cmd plus scroll zooms around the pointer. Long recordings can zoom in far enough to fine-tune a selection.",
+        "shortcuts": "Space plays or pauses, the arrow keys seek one second, and Shift with the arrows seeks five seconds."
       },
       "lists": {
         "heading": "Clips and removed sections",

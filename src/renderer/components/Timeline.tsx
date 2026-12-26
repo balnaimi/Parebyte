@@ -13,12 +13,10 @@ import type { ClipSegment, RemovalSegment, ThemeName } from "../../shared/types"
 import { formatRulerTime, formatTime } from "../../shared/time";
 import { MIN_SEGMENT_DURATION } from "../../shared/segments";
 import { useI18n } from "../i18n";
+import { computeTimelineMaxZoom } from "../timelineScale";
 
 const CANVAS_HEIGHT = 152;
 const RULER_HEIGHT = 28;
-const MAX_CONTENT_WIDTH = 500_000;
-const MAX_PIXELS_PER_SECOND = 600;
-const MAX_ZOOM = 500;
 const NICE_STEPS = [
   0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200,
   14400, 28800,
@@ -124,12 +122,10 @@ export function Timeline({
 
   const safeDuration = Math.max(duration, 0.001);
   const fitDensity = viewportWidth > 0 ? viewportWidth / safeDuration : 0;
-  const maxZoom = useMemo(() => {
-    if (fitDensity <= 0) return 1;
-    const byWidth = MAX_CONTENT_WIDTH / viewportWidth;
-    const byDensity = MAX_PIXELS_PER_SECOND / fitDensity;
-    return Math.max(1, Math.min(MAX_ZOOM, byWidth, byDensity));
-  }, [fitDensity, viewportWidth]);
+  const maxZoom = useMemo(
+    () => computeTimelineMaxZoom(viewportWidth, safeDuration),
+    [safeDuration, viewportWidth],
+  );
   const density = viewportWidth > 0 ? (viewportWidth * zoom) / safeDuration : 0;
   const timelineWidth = Math.max(1, viewportWidth * zoom);
 
@@ -640,6 +636,7 @@ export function Timeline({
               disabled={zoom <= 1.0001}
               aria-label={t("timeline.zoomOut")}
               title={t("timeline.zoomOut")}
+              data-testid="zoom-out"
             >
               <Minus size={16} />
             </button>
@@ -650,6 +647,7 @@ export function Timeline({
               disabled={zoom >= maxZoom - 0.0001}
               aria-label={t("timeline.zoomIn")}
               title={t("timeline.zoomIn")}
+              data-testid="zoom-in"
             >
               <Plus size={16} />
             </button>
@@ -660,6 +658,7 @@ export function Timeline({
               disabled={zoom <= 1.0001}
               aria-label={t("timeline.zoomFit")}
               title={t("timeline.zoomFit")}
+              data-testid="zoom-fit"
             >
               <Maximize2 size={15} />
             </button>

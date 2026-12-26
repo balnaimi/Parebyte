@@ -2,6 +2,16 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.1.1] - 2026-12-26
+
+### Fixed
+
+- Increased the maximum timeline zoom so long recordings can be edited at a much finer scale. The timeline now supports up to 4,000 pixels per second, a 20,000× zoom factor, and a 24,000,000 px content width (well below Chromium's element-width limit). A 15-minute recording can now be viewed with a fraction of a second across the timeline, making precise In/Out selection practical.
+
+### Changed
+
+- Added zoom guidance to the user guide and documented the deeper zoom on the website.
+
 ## [2.1.0] - 2026-12-25
 
 ### Added

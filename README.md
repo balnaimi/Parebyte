@@ -24,6 +24,7 @@ The public website is English by default and has a language button that switches
 - Cut-out export: mark one or more sections for removal and join the remaining parts into one file.
 - Stream-copy export for MP4, MOV, M4V, MKV, WebM, AVI, MP3, M4A, M4B, AAC, WAV, OGG, OGA, Opus, AIFF, and AIF.
 - Precise preview controls: play from In, loop the selected range, frame-step video, and optionally stop at Out.
+- Deep timeline zoom for long recordings, with pointer-anchored Ctrl/Cmd+scroll, plus/minus, and fit controls.
 - Built-in user guide with a workspace tour, five-step workflow, playback and selection help, export and format notes, session and undo scope, update handling, shortcuts, and troubleshooting. Open it from the empty screen, the top-bar book button, or F1.
 - Built-in update check: checks GitHub Releases shortly after launch and every six hours while Parebyte stays open, can be triggered manually from the top bar, shows an update banner with the new version, and downloads the new AppImage to Downloads with SHA-256 verification. The app does not replace itself while running; run the downloaded AppImage after closing Parebyte.
 - Undo and redo for adding or deleting clips and removals, renaming clips, and draft clip names, with header buttons and keyboard shortcuts.
@@ -54,8 +55,8 @@ Download the latest release from [GitHub Releases](https://github.com/balnaimi/P
 For a local build, run `npm run dist` (see [Build the AppImage](#build-the-appimage)); the output is `release/Parebyte-<version>-x86_64.AppImage`.
 
 ```bash
-chmod +x Parebyte-2.1.0-x86_64.AppImage
-./Parebyte-2.1.0-x86_64.AppImage
+chmod +x Parebyte-2.1.1-x86_64.AppImage
+./Parebyte-2.1.1-x86_64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime with a zstd-compressed SquashFS, so
@@ -64,7 +65,7 @@ system's FUSE stack. If `/dev/fuse` is unavailable, for example inside a
 restricted container, use the runtime's extraction fallback:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-2.1.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Parebyte-2.1.1-x86_64.AppImage
 ```
 
 That fallback is fast with the zstd-compressed image: on the development
@@ -133,7 +134,7 @@ On a headless machine, run the desktop tests with a virtual display, for example
 
 The update tests point the app at a local mock Releases API; set `PAREBYTE_UPDATE_API_URL` and `PAREBYTE_UPDATE_DOWNLOAD_DIR` to reproduce that flow manually against another release feed and download directory.
 
-The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, license metadata, update version comparison, update checking and checksum verification, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, update checking with a mock release server, verified AppImage download, manual update checks, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
+The unit suite covers time formatting/parsing, range math, naming, playback classification, settings defaults and persistence, license metadata, update version comparison, update checking and checksum verification, timeline zoom limits, workspace session validation, history snapshot helpers, locale key parity, website dictionary parity, the default-English website contract, and the rule that Arabic text appears only in the Arabic locale files. The engine suite generates real media and verifies probes, keyframe detection, waveforms, clips, cut-outs, multi-format exports, work copies, proxy previews, overwrite conflicts, source protection, cancellation, and video without an audio track. The desktop suite launches the real Electron window and covers English/Arabic switching, user-guide navigation, update checking with a mock release server, verified AppImage download, manual update checks, deep timeline zoom on a 15-minute recording, theme persistence, stop-at-selection playback, play-from-In, range looping, frame stepping, session restore, undo/redo, keyframe snap previews, error toasts, drag and drop, video and audio workspaces, proxy preview, export, output verification, and the replace-media confirmation. It also opens the website in a plain Electron window and checks the default English page and the language switch.
 
 ### Build the AppImage
 
@@ -141,7 +142,7 @@ The unit suite covers time formatting/parsing, range math, naming, playback clas
 npm run dist
 ```
 
-The build writes `release/Parebyte-2.1.0-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
+The build writes `release/Parebyte-2.1.1-x86_64.AppImage`. Electron, FFmpeg, FFprobe, locales, icons, and third-party notices are bundled. The build is configured for Linux x64 in `electron-builder.yml`, using electron-builder's static AppImage runtime 1.0.3 and zstd image compression.
 
 ## Architecture
 

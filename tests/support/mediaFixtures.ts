@@ -5,7 +5,7 @@ import path from "node:path";
 export const projectRoot = process.cwd();
 export const ffmpegPath = path.join(projectRoot, "node_modules", "ffmpeg-static", "ffmpeg");
 export const ffprobePath = path.join(projectRoot, "vendor", "bin", "ffprobe");
-export const FIXTURE_MARKER = ".parebyte-fixtures-v2";
+export const FIXTURE_MARKER = ".parebyte-fixtures-v3";
 
 export interface Fixtures {
   dir: string;
@@ -13,6 +13,7 @@ export interface Fixtures {
   videoMkv: string;
   videoWebm: string;
   videoAvi: string;
+  longVideo: string;
   audioWav: string;
   audioMp3: string;
   audioM4a: string;
@@ -64,6 +65,7 @@ function fixturePaths(dir: string): Fixtures {
     videoMkv: path.join(dir, "video.mkv"),
     videoWebm: path.join(dir, "video.webm"),
     videoAvi: path.join(dir, "video.avi"),
+    longVideo: path.join(dir, "long-video.mp4"),
     audioWav: path.join(dir, "audio.wav"),
     audioMp3: path.join(dir, "audio.mp3"),
     audioM4a: path.join(dir, "audio.m4a"),
@@ -76,6 +78,7 @@ function fixturePaths(dir: string): Fixtures {
 /**
  * Generates an 8 second cue sheet: four 2 second colors and tones
  * (red/440, lime/880, blue/1320, yellow/1760). Keyframes land on 2 second marks.
+ * It also generates a 15 minute low-frame-rate video for deep zoom testing.
  */
 export async function ensureFixtures(dir: string): Promise<Fixtures> {
   const fixtures = fixturePaths(dir);
@@ -151,6 +154,36 @@ export async function ensureFixtures(dir: string): Promise<Fixtures> {
 
   await runFfmpeg(["-i", fixtures.video, "-c", "copy", fixtures.videoMkv]);
   await runFfmpeg(["-i", fixtures.video, "-c:v", "mpeg4", "-q:v", "6", "-g", "60", "-c:a", "libmp3lame", "-b:a", "128k", fixtures.videoAvi]);
+  await runFfmpeg([
+    "-f",
+    "lavfi",
+    "-i",
+    "color=c=black:s=64x64:r=1:d=900",
+    "-f",
+    "lavfi",
+    "-i",
+    "sine=frequency=440:sample_rate=8000:duration=900",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-tune",
+    "stillimage",
+    "-pix_fmt",
+    "yuv420p",
+    "-g",
+    "60",
+    "-keyint_min",
+    "60",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "16k",
+    "-movflags",
+    "+faststart",
+    "-shortest",
+    fixtures.longVideo,
+  ]);
   await runFfmpeg([
     "-i",
     fixtures.video,
