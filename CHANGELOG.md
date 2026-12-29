@@ -2,6 +2,12 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.1.3] - 2026-12-29
+
+### Changed
+
+- Documented that Parebyte is made for personal use and learning in the README and on the website.
+
 ## [2.1.2] - 2026-12-26
 
 ### Changed

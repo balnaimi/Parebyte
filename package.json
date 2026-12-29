@@ -1,6 +1,6 @@
 {
   "name": "parebyte",
-  "version": "2.1.2",
+  "version": "2.1.3",
   "description": "Desktop lossless audio and video cutter for Linux with a waveform timeline, keyframe-aware cuts, and English/Arabic UI.",
   "private": true,
   "author": "balnaimi <bghub@balnaimi.com>",
