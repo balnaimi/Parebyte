@@ -2,6 +2,12 @@
 
 All notable changes to Parebyte are recorded here. The project follows Semantic Versioning.
 
+## [2.1.4] - 2026-12-29
+
+### Changed
+
+- Clarified the project note on the website and in the README: Parebyte is a personal project built for the author's own use and as a way to learn how to make software. It is shared in case someone finds it useful, wants something similar, or wants to learn from it, and it is not a general-purpose product that covers everyone's requirements.
+
 ## [2.1.3] - 2026-12-29
 
 ### Changed
